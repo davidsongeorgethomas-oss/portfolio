@@ -1,0 +1,10 @@
+# secrets and local Vercel metadata
+.env*
+.vercel
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+node_modules/

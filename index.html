@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Davidson George Thomas</title>
+<meta name="description" content="Davidson George Thomas: service delivery analyst building in cybersecurity, IT automation and AI. Mississauga, Ontario.">
+<link href="fonts/fonts.css?v=202612072158" rel="stylesheet">
+<style>
+/* VOICE  cinematic personal site, confident, in the dark red style of the user's three reference videos
+   IDEA   a security operations floor at night: AI agents patrol the page, embers drift, the work is lit like evidence
+   PICTURE red-graded portrait in a glowing frame, agent cursors working over the page
+   COLOUR four switchable palettes (refined red default, original red, navy + cyan, black + green); accent used sparingly
+   TYPE   Archivo condensed 900 uppercase for display, Archivo for text, JetBrains Mono for agent labels
+   LAYOUT laptop: intro left, portrait centre-right, stats on the right edge; phone: portrait, name, intro, stats */
+:root{color-scheme:dark;--ease:cubic-bezier(.2,.7,.2,1);--line:rgba(244,239,236,.12);--bg:#131011;--bg2:#1b1718;--bg3:#251f20;--ink:#f3ece6;--mute:#a89e98;--soft:#d4cbc5;--red:#ff4a2e;--red2:#6e150b;--ar:255,74,46;--ar2:110,21,11;--bgr:19,16,17;--giant:#5c170e;--gg:.12;--on:#160605}
+:root[data-pal=original]{--bg:#0a0808;--bg2:#141010;--bg3:#1d1614;--ink:#f4efec;--mute:#a69c98;--soft:#d6ccc8;--red:#ff3d1f;--red2:#8f1608;--ar:255,61,31;--ar2:143,22,8;--bgr:10,8,8;--giant:#ff3d1f;--gg:.35;--on:#120404}
+:root[data-pal=navy]{--line:rgba(220,232,250,.12);--bg:#0a1222;--bg2:#101a2e;--bg3:#17233b;--ink:#eef3fb;--mute:#9aa8bf;--soft:#cdd7e6;--red:#2fd4f0;--red2:#0d4a63;--ar:47,212,240;--ar2:13,74,99;--bgr:10,18,34;--giant:#123a5c;--gg:.12;--on:#04141a}
+:root[data-pal=green]{--line:rgba(225,245,232,.11);--bg:#0a0c0b;--bg2:#111513;--bg3:#19201c;--ink:#edf3ee;--mute:#98a79d;--soft:#cfdcd3;--red:#3cf08a;--red2:#0e5530;--ar:60,240,138;--ar2:14,85,48;--bgr:10,12,11;--giant:#11402a;--gg:.12;--on:#03140a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--red);color:#000}
+h1,h2,h3{margin:0;text-wrap:balance}
+.disp{font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
+h2.disp{font-size:clamp(44px,6vw,92px)}
+h2 .r,.disp .r{color:var(--red)}
+h3{font-size:clamp(22px,2.2vw,28px);font-weight:800;font-stretch:100%;line-height:1.1;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(56px,7vw,110px);padding-inline:max(5vw,16px);position:relative}
+.wrap{max-width:1280px;margin-inline:auto}
+.lede{font-size:clamp(17px,1.4vw,19px);color:var(--mute)}
+.kick{font:500 13px/1 "JetBrains Mono",monospace;color:var(--red);display:block;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:700;background:rgba(255,255,255,.02);transition:background .25s,color .25s,border-color .25s;cursor:pointer;font-size:15px;color:var(--ink)}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.hot{background:var(--red);border-color:var(--red);color:var(--on);box-shadow:0 0 34px -6px rgba(var(--ar),.7)}
+.btn.hot:hover{background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* loader */
+.boot{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;font:500 14px/1.7 "JetBrains Mono",monospace;color:var(--mute)}
+.boot div{width:min(380px,84vw)}
+.boot b{display:block;font:900 clamp(64px,14vw,120px)/1 Archivo;font-stretch:62%;color:var(--ink);margin-top:8px}
+.boot i{display:block;height:2px;background:var(--line);margin-top:14px}
+.boot i span{display:block;height:100%;width:0;background:var(--red);box-shadow:0 0 14px var(--red)}
+
+/* nav */
+nav{position:fixed;inset:14px max(3vw,12px) auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;border:1px solid transparent;transition:background .35s,border-color .35s}
+nav.solid{background:rgba(var(--bgr),.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.mono{font-stretch:62%;font-weight:900;font-size:24px;text-decoration:none;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+.mono i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-size:14px;color:var(--mute);padding:10px 14px;border-radius:999px;display:inline-block;transition:color .2s,background .2s}
+nav ul a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+
+/* hero */
+.hero{position:relative;min-height:max(100svh,700px);overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.42fr);align-items:end;gap:clamp(16px,3vw,40px);padding:110px max(5vw,16px) 96px}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.glow{position:absolute;z-index:-3;left:58%;top:52%;width:min(80vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(var(--ar),.42) 0%,rgba(var(--ar2),.22) 32%,transparent 64%);pointer-events:none}
+.intro{align-self:end;padding-bottom:8px;position:relative;z-index:2}
+.hello{font-weight:800;font-size:clamp(20px,2vw,26px);margin-bottom:6px}
+.name{font-size:clamp(54px,5.8vw,100px)}
+.name .dot{color:var(--red)}
+.sub{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.2vw,30px);line-height:1;color:var(--red);margin:18px 0 16px}
+.intro p{color:var(--soft);max-width:40ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.port{position:relative;align-self:stretch;display:grid;place-items:end center;perspective:1200px}
+.frame{position:relative;height:min(1000px,calc(100svh - 70px));min-height:480px;margin-bottom:-96px;margin-left:-22%;width:auto;max-width:100%;aspect-ratio:1000/1720;transform-style:preserve-3d}
+.frame img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;position:relative}
+.ring{position:absolute;left:74%;top:22%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(var(--ar),.55);box-shadow:0 0 40px rgba(var(--ar),.45),inset 0 0 40px rgba(var(--ar),.25);z-index:-1}
+.ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(244,239,236,.18)}
+.stats{align-self:end;display:flex;flex-direction:column;gap:22px;text-align:right;padding-bottom:10px;z-index:2}
+.stats b{display:block;font-stretch:62%;font-weight:900;font-size:clamp(44px,4.6vw,72px);line-height:.85;color:var(--red)}
+.stats span{font-size:13px;color:var(--mute);display:block;margin-top:6px}
+.pill{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(var(--bgr),.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font:500 13px "JetBrains Mono",monospace;white-space:nowrap}
+.pill .live{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 10px #35d07f;animation:pulse 1.6s infinite}
+.pill button{font:inherit;color:var(--on);background:var(--red);border:0;border-radius:999px;padding:0 14px;min-height:34px;cursor:pointer}
+.pill.off .live{background:var(--mute);box-shadow:none;animation:none}
+.pill.off button{background:var(--bg3);color:var(--ink)}
+@keyframes pulse{50%{opacity:.35}}
+
+/* agents */
+#agents{position:fixed;inset:0;pointer-events:none;z-index:55}
+.ag{position:absolute;left:0;top:0;will-change:transform;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer}
+.ag:hover span{transform:scale(1.08)}
+.ag span{transition:transform .2s}
+.ag svg{width:18px;height:18px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.ag span{position:absolute;left:14px;top:16px;font:500 12px/1 "JetBrains Mono",monospace;color:#0b0808;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.box{position:absolute;left:0;top:0;border:1.5px dashed;border-radius:6px;opacity:0;pointer-events:none}
+.box em{position:absolute;left:-1px;top:-24px;font:500 11px/1 "JetBrains Mono",monospace;font-style:normal;color:#0b0808;padding:5px 7px;border-radius:5px 5px 5px 0;white-space:nowrap}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.marq-track{display:flex;width:max-content;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(28px,3.4vw,46px);line-height:1}
+.marq-track span{display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap}
+.marq-track span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.marq-track span:nth-child(odd){color:transparent;-webkit-text-stroke:1px rgba(244,239,236,.55)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.big{font-size:clamp(26px,3vw,40px);font-weight:600;line-height:1.2;letter-spacing:-.015em;max-width:none}
+.big .w{opacity:.18}
+.big .w.hl{color:var(--red)}
+.snow{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line)}
+.snow img{width:100%;height:115%;object-fit:cover;object-position:35% 50%}
+.snow figcaption{position:absolute;left:16px;bottom:16px;font:500 12px "JetBrains Mono",monospace;background:rgba(var(--bgr),.75);padding:7px 10px;border-radius:6px}
+.certs{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line);grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.certs li{padding:18px 16px 4px 0;font-size:15px;font-weight:600;border-right:1px solid var(--line)}
+.certs li+li{padding-left:16px}
+.certs li:last-child{border-right:0}
+.certs small{display:block;font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin-top:6px}
+.certs .now small{color:var(--red)}
+
+/* work */
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,64px)}
+.work-head p{margin:0;max-width:38ch}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(40px,5vw,72px);border-top:1px solid var(--line)}
+.proj:nth-of-type(even) .demo{order:-1}
+.num{font-stretch:62%;font-weight:900;font-size:clamp(64px,7vw,104px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--red);display:block;margin-bottom:14px}
+.proj h3{font-size:clamp(30px,3.4vw,46px);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.95}
+.proj .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{font:500 12px/1 "JetBrains Mono",monospace;padding:7px 10px;border-radius:6px;border:1px solid var(--line);white-space:nowrap;color:var(--soft)}
+.proj ul{margin:0;padding-left:18px;color:var(--soft)}
+.proj li{margin-bottom:6px}
+.proj p{color:var(--soft)}
+.where{font:500 12px "JetBrains Mono",monospace;color:var(--mute);display:block;margin-bottom:10px}
+a.go{display:inline-flex;margin-top:10px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+.demo{position:relative;background:linear-gradient(160deg,var(--bg3),var(--bg));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.5vw,30px);min-height:340px;overflow:hidden}
+.demo::before{content:"";position:absolute;inset:-40% -40% auto auto;width:70%;aspect-ratio:1;background:radial-gradient(circle,rgba(var(--ar),.18),transparent 65%);pointer-events:none}
+.demo .cap{font:500 12px "JetBrains Mono",monospace;color:var(--mute);display:flex;justify-content:space-between;gap:10px;margin-bottom:16px;position:relative}
+.demo .cap b{color:var(--ink);font-weight:500}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--bg3)}.dots i:first-child{background:var(--red)}
+
+.ph{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:22px;align-items:center;position:relative}
+.mail{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px;line-height:1.5;position:relative;overflow:hidden}
+.mail .f{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.mail mark{background:rgba(var(--ar),.22);color:var(--ink);border-radius:3px;padding:0 2px}
+.mail .sweep{position:absolute;left:0;right:0;height:46px;background:linear-gradient(180deg,transparent,rgba(var(--ar),.28),transparent);top:-46px}
+.dial{position:relative;aspect-ratio:1}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dial .n b{font-size:56px;font-stretch:62%;font-weight:900;line-height:1}
+.dial .n small{font:500 11px "JetBrains Mono",monospace;color:var(--mute)}
+.checks{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;font-size:14px}
+.checks div{display:flex;gap:8px;align-items:center;color:var(--mute)}
+.checks div::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--line);flex:none;transition:background .3s,box-shadow .3s}
+.checks div.on{color:var(--ink)}
+.checks div.on::before{background:var(--red);box-shadow:0 0 8px var(--red)}
+
+.pipe{position:relative;height:250px}
+.pipe svg{position:absolute;inset:0;width:100%;height:100%}
+.pipe .st{position:absolute;transform:translate(-50%,-50%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;text-align:center;width:clamp(92px,22%,140px);line-height:1.3;transition:border-color .3s,box-shadow .3s}
+.pipe .st b{display:block;font-size:14px}
+.pipe .st span{color:var(--mute)}
+.pipe .st.lit{border-color:var(--red);box-shadow:0 0 22px -4px rgba(var(--ar),.6)}
+.log{font:12px/1.7 "JetBrains Mono",monospace;color:var(--mute);margin-top:12px;height:62px;overflow:hidden}
+.log div b{color:var(--red);font-weight:500}
+.ftabs{display:flex;gap:6px;margin-bottom:6px;position:relative;flex-wrap:wrap}
+.ftabs button{font:500 12px "JetBrains Mono",monospace;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ftabs button:hover{color:var(--ink);border-color:var(--red)}
+.ftabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+.term{position:relative;font:13px/1.65 "JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;height:330px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:var(--soft)}
+.term div{white-space:pre-wrap;overflow-wrap:anywhere}
+.term .cmd{color:var(--ink);margin-top:6px}
+.term .cmd:last-child::after{content:"";display:inline-block;width:8px;height:14px;margin-left:3px;vertical-align:-2px;background:var(--red);animation:pulse 1s infinite}
+.term .i{color:var(--mute)}
+.term .d{color:#ffb02e}
+.term .o{color:#35d07f}
+.term .ok{color:var(--red);font-weight:500;margin-top:4px}
+
+.ats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;position:relative}
+.sheet{background:var(--ink);border-radius:8px;padding:16px}
+.sheet i{display:block;height:7px;border-radius:4px;background:var(--soft);margin-bottom:8px}
+.sheet i.h{height:12px;width:60%;background:#1d1b1b;margin-bottom:12px}
+.sheet i.k{transition:background .4s}
+.sheet.tuned i.k{background:var(--red)}
+.meters{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.meter{font-size:14px}
+.meter div{display:flex;justify-content:space-between;margin-bottom:6px}
+.meter div span:last-child{font-variant-numeric:tabular-nums;color:var(--mute)}
+.bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--soft);border-radius:5px}
+.meter.main .bar i{background:var(--red);box-shadow:0 0 10px var(--red)}
+.tpl{display:flex;gap:8px;margin-top:6px}
+.tpl span{flex:1;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);transition:border-color .3s}
+.tpl span.sel{border-color:var(--red)}
+
+.chat{display:flex;flex-direction:column;gap:10px;font-size:14px;position:relative}
+.msg{max-width:86%;padding:11px 14px;border-radius:14px;line-height:1.45}
+.msg.u{align-self:end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.msg.a{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.a .src{display:block;margin-top:8px;font:500 12px "JetBrains Mono",monospace;color:var(--red)}
+.sops{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap;position:relative}
+.sops i{width:20px;height:26px;border-radius:3px;background:var(--bg);border:1px solid var(--line)}
+.sops i.hit{background:var(--red);border-color:var(--red);box-shadow:0 0 10px var(--red)}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:pulse 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+
+/* 3d ring */
+.orbit{overflow:hidden;background:radial-gradient(ellipse at 50% 60%,rgba(var(--ar2),.35),transparent 60%),var(--bg)}
+.orbit-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.stage{position:relative;height:clamp(440px,52vw,560px);perspective:1400px;margin-top:20px}
+.carousel{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.cc{position:absolute;width:280px;height:340px;left:-140px;top:-170px;border-radius:18px;padding:22px;background:linear-gradient(170deg,var(--bg3),var(--bg));border:1px solid rgba(var(--ar),.28);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.cc .ix{font-stretch:62%;font-weight:900;font-size:56px;line-height:.8;color:var(--red)}
+.cc h3{font-size:21px}
+.cc p{font-size:14px;color:var(--soft);margin:0}
+.cc small{margin-top:auto;font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.ctrl{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer}
+.ctrl button:hover{background:var(--red);color:var(--on);border-color:var(--red)}
+.floor{position:absolute;left:50%;bottom:4%;width:min(900px,90%);height:60px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(var(--ar),.35),transparent 70%);filter:blur(6px)}
+
+/* path */
+.path{overflow:hidden}
+.path-head{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:44px}
+.path-head p{margin:0}
+.track{display:flex;gap:20px;width:max-content;padding-inline:max(5vw,16px)}
+.stop{width:min(400px,80vw);flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;position:relative}
+.stop .yr{font-stretch:62%;font-weight:900;font-size:clamp(64px,6vw,92px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--mute)}
+.stop.cur{border-color:rgba(var(--ar),.5);box-shadow:0 0 50px -20px rgba(var(--ar),.6)}
+.stop.cur .yr{color:var(--red);-webkit-text-stroke:0}
+.stop .org{color:var(--mute);font:500 12px "JetBrains Mono",monospace}
+.stop ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
+.stop ul li{margin-bottom:6px}
+.rail{height:2px;background:var(--line);margin:36px max(5vw,16px) 0;position:relative}
+.rail i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--red);box-shadow:0 0 12px var(--red)}
+
+/* arsenal */
+.kit .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(28px,5vw,80px)}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.grp{border-top:1px solid var(--line);padding:20px 0 26px}
+.grp h3{font-size:15px;font-weight:500;font-family:"JetBrains Mono",monospace;color:var(--red);margin-bottom:14px}
+.grp div{display:flex;flex-wrap:wrap;gap:8px}
+.grp span{font-size:14px;padding:7px 12px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.grp span:hover{border-color:var(--red);box-shadow:0 0 16px -4px rgba(var(--ar),.6)}
+
+/* beyond */
+.beyond{background:var(--bg2)}
+.beyond .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.bfig{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-height:660px;margin:0;border:1px solid var(--line)}
+.bfig img{width:100%;height:108%;object-fit:cover;object-position:50% 0%}
+.side{display:grid;gap:16px;margin-top:28px}
+.side div{border-left:2px solid var(--red);padding:4px 0 4px 16px}
+.side b{display:block;font-size:18px}
+.side span{color:var(--mute);font-size:15px}
+
+/* contact */
+.contact{overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(var(--ar),.45),transparent 60%),var(--bg)}
+.contact h2{font-size:clamp(56px,9vw,150px)}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
+.lk{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:20px;border:1px solid var(--line);background:rgba(var(--bgr),.7);text-decoration:none;transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.lk:hover{border-color:var(--red);box-shadow:0 0 40px -12px rgba(var(--ar),.7);transform:translateY(-3px)}
+.lk svg{width:44px;height:44px;flex:none}
+.lk div{flex:1}
+.lk small{display:block;font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin-bottom:4px}
+.lk b{display:block;font-size:clamp(16px,1.6vw,20px);overflow-wrap:anywhere}
+.lk .arr{font-size:22px;color:var(--red)}
+.copy{font:500 12px "JetBrains Mono",monospace;color:var(--ink);background:var(--bg3);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer;flex:none}
+.copy:hover{border-color:var(--red)}
+@media(max-width:700px){.links{grid-template-columns:minmax(0,1fr)}}
+.contact .row{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end;margin-top:44px}
+footer{padding:26px max(5vw,16px) 90px;border-top:1px solid var(--line);color:var(--mute);font:500 12px "JetBrains Mono",monospace;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+/* colour preview switcher */
+.pal{position:fixed;left:14px;bottom:14px;z-index:85;display:flex;gap:4px;align-items:center;padding:5px;border-radius:999px;background:rgba(var(--bgr),.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);font:500 12px "JetBrains Mono",monospace;box-shadow:0 12px 30px -14px rgba(0,0,0,.8)}
+.pal>span{color:var(--mute);padding:0 8px 0 10px;white-space:nowrap}
+.pal button{display:flex;align-items:center;gap:7px;min-height:38px;padding:0 11px 0 6px;border-radius:999px;border:1px solid transparent;background:none;color:var(--mute);cursor:pointer;font:inherit;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.pal button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.pal button[aria-pressed=true]{border-color:var(--red);color:var(--ink)}
+.pal i{width:22px;height:22px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--b) 50%,var(--a) 50%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.pal em{font-style:normal}
+@media(max-width:900px){.pal>span{display:none}}
+@media(max-width:700px){.pal em{display:none}.pal button{padding:0 8px}.pal{bottom:12px;left:10px}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* Byte, the 3D mascot */
+#byte{position:fixed;right:14px;bottom:10px;z-index:80;width:132px;height:150px;border:0;padding:0;background:none;cursor:pointer;opacity:0}
+#byte canvas{width:100%;height:100%;display:block}
+.bub{position:absolute;right:104px;bottom:96px;width:max-content;max-width:220px;background:var(--ink);color:var(--on);font:600 14px/1.35 Archivo,sans-serif;padding:10px 13px;border-radius:14px 14px 4px 14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.7);opacity:0;transform-origin:100% 100%;pointer-events:none;text-align:left}
+@media(max-width:600px){#byte{width:92px;height:106px;right:6px}.bub{right:70px;bottom:70px;max-width:170px;font-size:13px}}
+
+.cursor{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--red);pointer-events:none;z-index:150;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;opacity:0;mix-blend-mode:screen;box-shadow:0 0 18px var(--red)}
+.cursor.big{width:56px;height:56px;background:rgba(var(--ar),.25)}
+
+@media(max-width:1000px){
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:100px}
+.stats{grid-column:1/-1;flex-direction:row;justify-content:space-between;text-align:left}
+.certs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.certs li{border-right:0;padding-left:0!important;border-bottom:1px solid var(--line);padding-bottom:14px}
+}
+@media(max-width:900px){
+.about .wrap,.kit .wrap,.beyond .wrap,.path-head{grid-template-columns:minmax(0,1fr)}
+.proj{grid-template-columns:minmax(0,1fr)}
+.proj:nth-of-type(even) .demo{order:0}
+.snow{max-width:480px}
+}
+@media(max-width:700px){
+.hero{grid-template-columns:minmax(0,1fr);padding-top:90px}
+.port{order:-1;height:auto}
+.frame{width:min(78vw,360px);height:auto;min-height:0}
+.intro{margin-top:-60px}
+.stats{gap:12px}
+.stats b{font-size:44px}
+nav ul li:nth-child(2),nav ul li:nth-child(3){display:none}
+nav{padding-left:14px}
+}
+@media(max-width:600px){
+.ph,.checks,.groups,.ats{grid-template-columns:minmax(0,1fr)}
+.dial{max-width:160px;margin-inline:auto}
+.pipe{height:300px}
+.cc{width:230px;height:320px;left:-115px;top:-160px}
+.certs{grid-template-columns:minmax(0,1fr)}
+.pill{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#agents,.cursor{display:none}}
+@media(hover:none){.cursor{display:none}}
+</style>
+</head>
+<body>
+<div class="boot" id="boot" aria-hidden="true"><div><span id="bootLine">booting agents</span><b id="bootN">0</b><i><span id="bootBar"></span></i></div></div>
+<div class="cursor" aria-hidden="true"></div>
+<div id="agents"></div>
+<div class="pal" id="pal" role="group" aria-label="Colour theme">
+  <span>Theme</span>
+  <button type="button" data-p="original" aria-pressed="true"><i style="--a:#ff3d1f;--b:#0a0808"></i><em>Red</em></button>
+  <button type="button" data-p="green" aria-pressed="false"><i style="--a:#3cf08a;--b:#0a0c0b"></i><em>Green</em></button>
+</div>
+<button type="button" id="byte" aria-label="Byte, a small robot mascot. Click for a tip."><canvas id="byteCv"></canvas><span class="bub" id="bub" role="status"></span></button>
+
+<nav id="nav">
+  <a class="mono" href="#top"><i></i>DGT</a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#builds">Builds</a></li>
+    <li><a href="#path">Path</a></li>
+    <li><a href="#contact" class="btn hot" style="min-height:40px;padding:0 16px;color:var(--on)">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="intro" data-a="intro">
+    <div class="hello">Hello, I'm</div>
+    <h1 class="name disp" id="name">Davidson<br>George Thomas<span class="dot">.</span></h1>
+    <div class="sub">Service delivery analyst<br>and AI automation builder</div>
+    <p>I keep systems secure, support the people who use them, and build agents that take the repetitive work off the queue.</p>
+    <div class="cta"><a class="btn hot mag" href="#work">View work</a><a class="btn mag" href="#contact">Let's talk</a></div>
+  </div>
+  <div class="port" id="port">
+    <div class="frame" id="frame" data-a="portrait">
+      <div class="ring" aria-hidden="true"></div>
+      <img src="img/hero-natural.webp" alt="Davidson in a grey suit leaning on a car">
+    </div>
+  </div>
+  <div class="stats" data-a="stats">
+    <div><b>70+</b><span>SOPs behind my AI agent</span></div>
+    <div><b>0–100</b><span>Phish Checker risk score</span></div>
+    <div><b>2026</b><span>Service Delivery Analyst</span></div>
+  </div>
+  <div class="pill" id="pill"><span class="live"></span><span id="pillTxt">5 agents live · click one</span><button type="button" id="agToggle">Agents on</button></div>
+</header>
+
+<div class="marq" aria-label="Stack I work with"><div class="marq-track" id="marq"></div></div>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <span class="kick">About me</span>
+      <p class="big" id="bigline">I started in electronics engineering in India, moved to Canada in 2023 to study cybersecurity, and found what I love most: protecting systems, then writing the code that makes the repetitive work disappear.</p>
+      <p class="lede">Today I provide IT support at Give and Go, helping employees with everyday technical issues, onboarding and offboarding, Microsoft 365 and SharePoint support, and security alert triage with escalation to the security team. Before this, I worked as an IT Support Specialist, where I built four to five automations that cut down repetitive work. Outside of work, I take on personal projects in website design and optimization.</p>
+    </div>
+    <figure class="snow" style="margin:0" data-a="photo"><img id="snowImg" src="img/snow.jpg" alt="Davidson on the snowy steps of a granite monument with bronze statues"><figcaption>Canada, since 2023</figcaption></figure>
+    <ul class="certs">
+      <li class="now">CompTIA Security+<small>studying now</small></li>
+      <li class="now">Agentic AI course, 14 weeks<small>enrolled</small></li>
+      <li>IBM Cybersecurity Analyst<small>professional certificate</small></li>
+      <li>Cisco Intro to Cybersecurity<small>certificate</small></li>
+      <li>Dean's Honour List<small>Lambton College</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <h2 class="disp">Work that<br><span class="r">ships.</span></h2>
+      <p class="lede">Each one started as a problem I kept running into. The panels show how each one works.</p>
+    </div>
+
+    <article class="proj">
+      <div>
+        <span class="num">01</span>
+        <span class="where">personal project · live</span>
+        <h3>Phish Checker</h3>
+        <div class="meta"><span class="chip">VirusTotal</span><span class="chip">Claude API</span><span class="chip">Google</span></div>
+        <p>A free web app that scores an email from 0 to 100 for phishing risk. It runs its own checks, then adds signals from VirusTotal, Claude and Google, so anyone can check a suspicious message before they click.</p>
+        <a class="go" href="https://phishchecker.org" target="_blank" rel="noopener">phishchecker.org</a>
+      </div>
+      <div class="demo" id="demoPhish" data-a="phish">
+        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>scanning a sample email</b><span>illustration</span></div>
+        <div class="ph">
+          <div class="mail"><div class="sweep"></div>
+            <div class="f">From: IT Helpdesk &lt;support@micros0ft-verify.co&gt;</div>
+            <div class="f">Subject: Action required: password expires today</div>
+            <p style="margin:10px 0 0">Your mailbox will be <mark>suspended in 2 hours</mark>. Confirm your login at <mark>hxxp://m365-secure-login.top</mark> to keep access.</p>
+          </div>
+          <div class="dial">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(244,239,236,.1)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" style="stroke:var(--red)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+            <div class="n"><b id="score">0</b><small>risk score</small></div>
+          </div>
+          <div class="checks" id="checks"><div>Lookalike sender domain</div><div>Urgent pressure wording</div><div>Link reputation (VirusTotal)</div><div>AI read of intent (Claude)</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="num">02</span>
+        <span class="where">geotab · it support specialist intern</span>
+        <h3>Onboarding and offboarding automation</h3>
+        <div class="meta"><span class="chip">Jira JSM</span><span class="chip">SHI API</span><span class="chip">Google Chat webhooks</span><span class="chip">ManageEngine</span></div>
+        <p>Built on the same idea as my peripheral ticket automation: a ticket comes in, and the routine work happens on its own.</p>
+        <ul><li>Onboarding: the new hire's ticket triggers an order through the SHI vendor API for their laptop, headset and other equipment</li><li>A Google Chat webhook reminds the team to create the new hire's credentials in the admin portal, so it never slips</li><li>Offboarding runs end to end through my ManageEngine automation below: every device found, wiped and unassigned</li></ul>
+      </div>
+      <div class="demo" id="demoPipe" data-a="pipeline">
+        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>one ticket through the pipeline</b><span>automated</span></div>
+        <div class="ftabs" id="ftabs" role="group" aria-label="Choose a flow"><button type="button" data-f="on" aria-pressed="true">Onboarding</button><button type="button" data-f="off" aria-pressed="false">Offboarding</button></div>
+        <div class="pipe" id="pipe">
+          <svg id="pipeSvg" aria-hidden="true"></svg>
+          <div class="st" style="left:14%;top:24%"></div>
+          <div class="st" style="left:50%;top:24%"></div>
+          <div class="st" style="left:86%;top:24%"></div>
+          <div class="st" style="left:86%;top:76%"></div>
+          <div class="st" style="left:50%;top:76%"></div>
+        </div>
+        <div class="log" id="log"></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="num">03</span>
+        <span class="where">geotab · it support specialist intern</span>
+        <h3>ManageEngine automation</h3>
+        <div class="meta"><span class="chip">Python</span><span class="chip">MDM API</span><span class="chip">Endpoint Central API</span><span class="chip">ITAM API</span><span class="chip">OAuth 2.0</span><span class="chip">PowerShell</span></div>
+        <p>A Python command-line toolkit I built so device work in ManageEngine takes one command instead of clicking through three consoles. It powers the offboarding side of the automation above.</p>
+        <ul><li>One command finds every device a leaver has in MDM and ITAM, then wipes it, removes it from Endpoint Central and unassigns the asset</li><li>Corporate wipe or factory reset, with the right wipe reason detected for each device</li><li>Dry run by default: nothing changes until you add --execute</li><li>Remote PowerShell on Windows machines through the Endpoint Central API, batched into one deployment (about 30 seconds instead of 2 to 3 minutes)</li><li>Compliance check that confirms required security agents such as CrowdStrike, Duo and osquery, cross-checked with BigQuery</li></ul>
+      </div>
+      <div class="demo" id="demoMe" data-a="me">
+        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>offboarding a leaver</b><span>sample data</span></div>
+        <div class="term" id="term" aria-label="Sample terminal session of the ManageEngine tool"></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="num">04</span>
+        <span class="where">personal project · built with claude code</span>
+        <h3>Resume Studio</h3>
+        <div class="meta"><span class="chip">Claude API</span><span class="chip">Claude Code</span><span class="chip">ATS scoring</span></div>
+        <p>An AI resume platform integrated with the Claude API. It checks a resume's ATS score and gives feedback on how strong it is. Paste a job description and it writes a tailored resume in your choice of template.</p>
+        <p>One strict rule: it never invents experience. Every number has to come from your own resume or answers.</p>
+        <a class="go" href="https://getresumestudio.com/" target="_blank" rel="noopener">getresumestudio.com</a>
+      </div>
+      <div class="demo" id="demoAts" data-a="ats">
+        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>tailoring to a job description</b><span>illustration</span></div>
+        <div class="ats">
+          <div class="sheet" id="sheet"><i class="h"></i><i style="width:90%"></i><i class="k" style="width:70%"></i><i style="width:80%"></i><i style="width:55%"></i><i class="k" style="width:85%"></i><i style="width:75%"></i><i style="width:60%"></i><i class="k" style="width:66%"></i><i style="width:88%"></i></div>
+          <div class="meters">
+            <div class="meter main"><div><span>ATS match</span><span id="atsN">0</span></div><div class="bar"><i data-w="88"></i></div></div>
+            <div class="meter"><div><span>Keywords covered</span><span class="v">0</span></div><div class="bar"><i data-w="80"></i></div></div>
+            <div class="meter"><div><span>Bullet strength</span><span class="v">0</span></div><div class="bar"><i data-w="72"></i></div></div>
+            <div class="tpl" id="tpl"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="num">05</span>
+        <span class="where">give and go · service delivery</span>
+        <h3>EUM AI agent</h3>
+        <div class="meta"><span class="chip">AI agent</span><span class="chip">70+ SOPs</span><span class="chip">Service desk</span></div>
+        <p>An assistant for the End User Management team, grounded in more than 70 service desk SOPs. Analysts ask in plain language and get the steps from the right procedure, instead of digging through folders.</p>
+      </div>
+      <div class="demo" id="demoChat" data-a="agent">
+        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>answering from the SOP library</b><span>illustration</span></div>
+        <div class="chat" id="chat"></div>
+        <div class="sops" id="sops" aria-hidden="true"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band orbit" id="builds">
+  <div class="wrap orbit-head">
+    <h2 class="disp">Everything<br><span class="r">in orbit.</span></h2>
+    <p class="lede" style="margin:0;max-width:36ch">More builds from Geotab and Give and Go. Scroll, drag or use the arrows to turn the ring.</p>
+  </div>
+  <div class="stage" id="stage"><div class="floor"></div><div class="carousel" id="carousel"></div></div>
+  <div class="ctrl"><button type="button" id="prev" aria-label="Previous build">&larr;</button><button type="button" id="next" aria-label="Next build">&rarr;</button></div>
+</section>
+
+<section class="band path" id="path">
+  <div class="wrap path-head">
+    <h2 class="disp">From signals<br><span class="r">to security.</span></h2>
+    <p class="lede">Electronics and communication taught me how signals move. Cybersecurity taught me how to protect them. Automation is how I scale it.</p>
+  </div>
+  <div class="track" id="track"></div>
+  <div class="rail"><i id="railFill"></i></div>
+</section>
+
+<section class="band kit" id="toolkit">
+  <div class="wrap">
+    <div>
+      <h2 class="disp">My<br><span class="r">arsenal.</span></h2>
+      <p class="lede" style="margin-top:18px">The tools I use every day, grouped by the job they do.</p>
+    </div>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+
+<section class="band beyond">
+  <div class="wrap">
+    <figure class="bfig" data-a="suit"><img id="suitImg" src="img/suit-crop.jpg" alt="Davidson in a grey suit leaning on a car under a tree"></figure>
+    <div>
+      <h2 class="disp">Off<br><span class="r">the clock.</span></h2>
+      <p class="lede" style="margin-top:18px">I like turning ideas into finished things, and not only in code.</p>
+      <div class="side">
+        <div><b>Children's coloring book</b><span>Written, designed and self-published on Amazon KDP.</span></div>
+        <div><b>Threat hunting research</b><span>At Lambton I tested Splunk and Elasticsearch against simulated attacks and wrote up the results as an executive report.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <span class="kick">Get in touch</span>
+    <h2 class="disp">Let's work<br><span class="r">together.</span></h2>
+    <div class="links">
+      <div class="lk" data-a="email"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" style="fill:var(--red)"/><path d="M11 15h22v15H11z M11 15l11 9 11-9" fill="none" style="stroke:var(--on)" stroke-width="2.2" stroke-linejoin="round"/></svg><div><small>Email</small><b><a href="mailto:davidsongeorgethomass@gmail.com" style="text-decoration:none">davidsongeorgethomass@gmail.com</a></b></div><button type="button" class="copy" id="copyMail">Copy</button></div>
+      <a class="lk" href="https://www.linkedin.com/in/davidsongeorg/" target="_blank" rel="noopener" data-a="linkedin"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" style="fill:var(--ink)"/><path d="M13 18h4v13h-4zM15 11.5a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM20 18h3.8v1.8c.6-1.1 2-2.1 4-2.1 4.1 0 4.7 2.6 4.7 6V31h-4v-6.4c0-1.6 0-3.5-2.1-3.5s-2.4 1.6-2.4 3.4V31h-4z" fill="#0a0808"/></svg><div><small>LinkedIn</small><b>in/davidsongeorg</b></div><span class="arr">&#8599;</span></a>
+    </div>
+    <div class="row">
+      <p class="lede" style="margin:0">I'm looking for work where security operations meets AI automation. Based in Mississauga, Ontario.</p>
+      <div class="cta"><a class="btn hot mag" href="https://www.linkedin.com/in/davidsongeorg/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn mag" href="https://getresumestudio.com/" target="_blank" rel="noopener">Try Resume Studio</a><a class="btn mag" href="https://phishchecker.org" target="_blank" rel="noopener">Try Phish Checker</a></div>
+    </div>
+  </div>
+</section>
+<footer><span>Davidson George Thomas · 2026 · davidsongeorgethomass@gmail.com</span><span>Cybersecurity, IT automation and AI</span></footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/SplitText.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/main.js?v=202612072201"></script>
+</body>
+</html>

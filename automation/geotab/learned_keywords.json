@@ -1,0 +1,33 @@
+{
+  "peripheral_keywords": [
+    "macbook air",
+    "ordered laptop",
+    "laptop store",
+    "usb laptop",
+    "power macbook"
+  ],
+  "peripheral_exclusions": [
+    "gitlab reactivation",
+    "usbc to usba peripheral to connect bluetooth mouse to the mac laptop",
+    "60 laptop chargers for interns in oakville hq",
+    "offboard it end user management awais iqbal",
+    "innovation area tv screen",
+    "athens meeting room meet kit",
+    "we have a few instruments that need to connect to the internet but there is only one ethernet port in the lab area next the west entrance could you help us get more connections set up each instrument should have its own ip address",
+    "apc battery adelaide garage",
+    "new mac laptop i need to update the software",
+    "missing controller google meet hardware kensington ca-toronto-55 300 issue id 4959481789834398240",
+    "missing controller google meet hardware yorkville ca-toronto-55 300 issue id 895032460571387840"
+  ],
+  "monitor_keywords": [
+    "mouse ipneet",
+    "data visualization",
+    "keyboard mouse",
+    "ipneet kaur"
+  ],
+  "monitor_exclusions": [
+    "missing monitor google meet hardware adelaide topaz issue id 4125310402259535440",
+    "cape town booth monitor is non-functional and also requires a mac adapter"
+  ],
+  "decisions": []
+}
