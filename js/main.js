@@ -58,6 +58,15 @@ const groups=[
 $('#groups').innerHTML=groups.map(g=>`<div class="grp" data-a="grp"><h3>${g[0]}</h3><div>${g[1].map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 /* copy email */
+/* Ask David: Byte and the contact button open the AI twin in a side panel.
+   Works with or without motion; Byte keeps its own jump, spin and tips. */
+(()=>{const panel=$('#twin'),frame=$('#twinFrame'),full=$('#twinFull'),TW='https://ask.davidsongeorgethomas.com/';let opener=null;
+ const url=()=>TW+(document.documentElement.dataset.pal==='green'?'?pal=green':'');
+ const open=e=>{opener=e&&e.currentTarget||null;const u=url();if(frame.getAttribute('src')!==u)frame.src=u;full.href=u;panel.inert=false;panel.classList.add('open');$('#twinClose').focus()};
+ const close=()=>{panel.classList.remove('open');panel.inert=true;if(opener)opener.focus()};
+ $('#byte').addEventListener('click',open);$('#askTwin').addEventListener('click',open);$('#twinClose').addEventListener('click',close);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))close()});
+})();
 $('#copyMail').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('davidsongeorgethomass@gmail.com');b.textContent='Copied'}catch(_){b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1800)});
 /* demo static states */
 const chatEl=$('#chat');

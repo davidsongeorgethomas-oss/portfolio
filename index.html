@@ -320,6 +320,18 @@ nav{padding-left:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#agents,.cursor{display:none}}
 @media(hover:none){.cursor{display:none}}
+
+/* Ask David: AI twin panel (opened by Byte and the contact button) */
+.twin{position:fixed;right:12px;bottom:12px;z-index:90;width:min(420px,calc(100vw - 24px));height:min(680px,calc(100dvh - 24px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -18px rgba(0,0,0,.75);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(14px) scale(.98);transform-origin:100% 100%;transition:opacity .2s ease,transform .26s cubic-bezier(.23,1,.32,1),visibility 0s .26s}
+.twin.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.23,1,.32,1),visibility 0s}
+.twin-bar{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line);font:600 14px/1.2 Archivo,sans-serif}
+.twin-bar b{font-weight:800}
+.twin-bar a{margin-left:auto;font:500 12px/1 'JetBrains Mono',monospace;color:var(--mute);text-decoration:none;padding:8px 6px}
+.twin-bar a:hover{color:var(--ink)}
+.twin-x{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.twin-x:active{transform:scale(.95)}
+.twin iframe{flex:1;width:100%;border:0;background:var(--bg)}
+@media(max-width:560px){.twin{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}}
 </style>
 </head>
 <body>
@@ -331,7 +343,11 @@ nav{padding-left:14px}
   <button type="button" data-p="original" aria-pressed="true"><i style="--a:#ff3d1f;--b:#0a0808"></i><em>Red</em></button>
   <button type="button" data-p="green" aria-pressed="false"><i style="--a:#3cf08a;--b:#0a0c0b"></i><em>Green</em></button>
 </div>
-<button type="button" id="byte" aria-label="Byte, a small robot mascot. Click for a tip."><canvas id="byteCv"></canvas><span class="bub" id="bub" role="status"></span></button>
+<button type="button" id="byte" aria-label="Byte, a small robot mascot. Click to ask my AI twin."><canvas id="byteCv"></canvas><span class="bub" id="bub" role="status"></span></button>
+<aside id="twin" class="twin" role="dialog" aria-modal="false" aria-labelledby="twinTitle" inert data-lenis-prevent>
+  <div class="twin-bar"><b id="twinTitle">Ask my AI twin</b><a id="twinFull" href="https://ask.davidsongeorgethomas.com/" target="_blank" rel="noopener">Open full page</a><button type="button" class="twin-x" id="twinClose" aria-label="Close the AI twin"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+  <iframe id="twinFrame" title="Ask David: an AI twin that answers questions about Davidson's work"></iframe>
+</aside>
 
 <nav id="nav">
   <a class="mono" href="#top"><i></i>DGT</a>
@@ -552,7 +568,7 @@ nav{padding-left:14px}
     </div>
     <div class="row">
       <p class="lede" style="margin:0">I'm looking for work where security operations meets AI automation. Based in Mississauga, Ontario.</p>
-      <div class="cta"><a class="btn hot mag" href="https://www.linkedin.com/in/davidsongeorg/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn mag" href="https://getresumestudio.com/" target="_blank" rel="noopener">Try Resume Studio</a><a class="btn mag" href="https://phishchecker.org" target="_blank" rel="noopener">Try Phish Checker</a></div>
+      <div class="cta"><a class="btn hot mag" href="https://www.linkedin.com/in/davidsongeorg/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn mag" href="https://getresumestudio.com/" target="_blank" rel="noopener">Try Resume Studio</a><a class="btn mag" href="https://phishchecker.org" target="_blank" rel="noopener">Try Phish Checker</a><button type="button" class="btn mag" id="askTwin">Ask my AI twin</button></div>
     </div>
   </div>
 </section>
@@ -563,6 +579,6 @@ nav{padding-left:14px}
 <script src="js/SplitText.min.js"></script>
 <script src="js/lenis.min.js"></script>
 <script src="js/three.min.js"></script>
-<script src="js/main.js?v=202612092306"></script>
+<script src="js/main.js?v=202612092337"></script>
 </body>
 </html>
