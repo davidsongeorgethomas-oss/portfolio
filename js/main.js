@@ -29,27 +29,27 @@ $('#marq').innerHTML=[0,1].map(()=>tools.map(t=>`<span>${t}</span>`).join('')).j
 
 const builds=[
  ["Peripheral ticket automation","Agentic Python service that resolves peripheral request tickets in Jira on a schedule: it verifies the requester in BigQuery, routes the ticket and notifies people through Gmail.","Geotab"],
- ["Vulnerability management","Led a company-wide remediation through Intune, deployed as a detection and remediation script pair.","Give and Go"],
- ["SAP go-live support","Provided end-to-end support for the SAP go-live and routed access approvals through a very busy queue.","Give and Go"],
+ ["Security triage and remediation","Investigated security and IT incidents with CrowdStrike, DUO and ManageEngine, and handled alert triage and vulnerability remediation through ManageEngine.","Geotab"],
+ ["Onboarding task automation","Onboarding and offboarding tickets carried 10 to 16 identical tasks typed by hand. I spot bottlenecks like that and build automation to remove them.","Give and Go"],
  ["New hire setup guide","An animated, narrated HTML walkthrough of sign-in, MFA, VPN, Outlook, OneDrive and ERP access.","Give and Go"],
- ["Asset and compliance tracking","ITAM and JAM asset records across global offices, and endpoint compliance tracked in BigQuery dashboards.","Geotab"],
- ["Security triage","CrowdStrike, DLP and port scan alerts triaged and escalated to the security team.","Give and Go"],
- ["AI threat hunting study","Compared Splunk and Elasticsearch against simulated attacks, written up as an executive report.","Lambton College"]
+ ["IT asset inventory","Ownership and device lifecycle records kept accurate in Jira Assets (ITAM and JAM) across global offices.","Geotab"],
+ ["Compliance dashboards","Security compliance dashboards in BigQuery, built with SQL, that report status and flag noncompliant devices for remediation.","Geotab"],
+ ["AI threat hunting study","Evaluated AI-driven security platforms against simulated attacks in Splunk and Elasticsearch, written up as an executive report.","Lambton College"]
 ];
 $('#carousel').innerHTML=builds.map((b,i)=>`<div class="cc"><span class="ix">${String(i+1).padStart(2,'0')}</span><h3>${b[0]}</h3><p>${b[1]}</p><small>${b[2]}</small></div>`).join('');
 
 const stops=[
- {y:"2018",t:"BTech, Electronics and Communication",o:"APJ Abdul Kalam University · India",l:["Systems, signals and problem solving","Front of house at Paragon Restaurant, serving people well under pressure"]},
- {y:"2023",t:"PG Diploma, Cybersecurity and Computer Forensics",o:"Lambton College · Canada",l:["Dean's Honour List","AI threat hunting study in Splunk and Elasticsearch","Nessus, Nmap, Wireshark, Burp Suite, Metasploit, Kali","About 20 hours a week at Intelcom Dragonfly, package handler and interim forklift operator"]},
- {y:"2025",t:"IT Support Specialist Intern",o:"Geotab · Sept 2025 to May 2026",l:["Supported a global workforce on Windows and macOS","Triaged incidents with CrowdStrike, DUO and ManageEngine","Built onboarding and offboarding automation, a ManageEngine toolkit and peripheral ticket automation"]},
- {y:"2026",t:"Service Delivery Analyst",o:"Give and Go · since May 2026",cur:1,l:["IT support, onboarding and offboarding, M365 and SharePoint","Security alert triage with escalation to the security team","SAP go-live support, vulnerability management, EUM AI agent"]},
+ {y:"2018",t:"Bachelor of Engineering, Electronics and Communication",o:"APJ Abdul Kalam Technological University · India · 2018 to 2022",l:["Systems, signals and problem solving"]},
+ {y:"2023",t:"PG Diploma, Cybersecurity and Computer Forensics",o:"Lambton College · Canada · 2023 to 2025",l:["Dean's Honour List","AI threat hunting study in Splunk and Elasticsearch","Nessus, Nmap, Wireshark, Burp Suite, Metasploit, Kali"]},
+ {y:"2025",t:"IT Support Specialist Intern",o:"Geotab · Sept 2025 to May 2026",l:["Supported a global workforce on Windows and macOS","Triaged incidents with CrowdStrike, DUO and ManageEngine; alert triage and vulnerability remediation through ManageEngine","Built the EUM AI agent, onboarding and offboarding automation, a ManageEngine toolkit and peripheral ticket automation"]},
+ {y:"2026",t:"Service Delivery Analyst",o:"Give and Go · since May 2026",cur:1,l:["End user support with plain-language ticket updates","Onboarding, SOPs and process automation","New hire setup guide"]},
  {y:"Next",t:"Security operations meets AI automation",o:"in progress",l:["CompTIA Security+","14-week agentic AI course","More agents that do the repetitive work"]}
 ];
 $('#track').innerHTML=stops.map(s=>`<article class="stop${s.cur?' cur':''}" data-a="stop"><div class="yr">${s.y}</div><h3>${s.t}</h3><div class="org">${s.o}</div><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 
 const groups=[
- ["// security",["CrowdStrike","DUO","DLP triage","Splunk","Elasticsearch","Nessus","Nmap","Wireshark","Burp Suite","Metasploit","Kali Linux"]],
- ["// endpoint + identity",["Microsoft Intune","ManageEngine MDM","Microsoft 365","SharePoint","Windows","macOS","MFA and VPN","SAP support"]],
+ ["// security",["CrowdStrike","DUO","Alert triage","Vulnerability remediation","Splunk","Elasticsearch","Nessus","Nmap","Wireshark","Burp Suite","Metasploit","Kali Linux"]],
+ ["// endpoint + identity",["Microsoft Intune","ManageEngine MDM","Microsoft 365","SharePoint","Windows","macOS","MFA and VPN"]],
  ["// automation + code",["Python","PowerShell","Playwright","REST APIs","OAuth 2.0","Google Chat webhooks","Google Secret Manager","BigQuery"]],
  ["// ai + product",["Claude API","Claude Code","AI agents","VirusTotal API","HTML, CSS, JavaScript","Remotion"]],
  ["// service management",["Jira Service Management","ITAM and JAM","Onboarding and offboarding","Incident documentation","Audit readiness"]],

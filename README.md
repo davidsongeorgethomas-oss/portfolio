@@ -62,7 +62,7 @@ Everything on the page is real experience. Numbers inside the demo panels are cl
 | 02 | **Onboarding and offboarding automation** | Geotab | A ticket travels a five-station pipeline. Tabs switch between the onboarding flow (Jira → SHI API order → Google Chat reminder → admin portal → ready) and the offboarding flow (Jira → MDM + ITAM discovery → wipe → Endpoint Central → ITAM). |
 | 03 | **ManageEngine automation** | Geotab | A terminal types out a `me delete-by-email` session: dry run first, then `--execute`. Sample serials only. |
 | 04 | **Resume Studio** ([getresumestudio.com](https://getresumestudio.com/)) | Personal | A resume sheet is tailored while ATS, keyword and bullet-strength meters fill. |
-| 05 | **EUM AI agent** | Give and Go | A question gets answered from a library of 70+ SOP cards. |
+| 05 | **EUM AI agent** | Geotab | A question gets answered from a library of 70+ SOP cards. |
 
 ## How it is built
 
