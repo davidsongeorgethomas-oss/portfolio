@@ -31,7 +31,7 @@ This repository also holds the source of the IT automations described on the sit
 A recruiter or hiring manager lands on one long page that answers three questions fast:
 
 * **Who is this?** Name, role and a natural-colour photo in the first screen, with three quick stats.
-* **What has he built?** Five projects, each with a live animated panel that shows how the thing works rather than describing it.
+* **What has he built?** Six projects, each with a live animated panel that shows how the thing works rather than describing it.
 * **How do I reach him?** Email (with a copy button) and LinkedIn in the contact section, plus links to the live products.
 
 Everything on the page is real experience. Numbers inside the demo panels are clearly labelled as *illustration* or *sample data*.
@@ -45,16 +45,16 @@ Everything on the page is real experience. Numbers inside the demo panels are cl
 | **AI agents** | Five labelled cursors (`phish-scan`, `onboard-bot`, `me-cli`, `resume-ai`, `sop-agent`) that patrol the hero | Each agent stands for a real project. Clicking one scrolls to that project and flashes it. They only live in the hero, and a pill at the bottom turns them off. |
 | **Tool marquee** | Tools used day to day | Speeds up and reverses with scroll velocity. |
 | **About** | Background, current role, certifications | The headline lights up word by word as you read. The photo opens out from the centre with a clip-path reveal. |
-| **Work** | Five projects (see below) | Each demo panel tilts in with 3D perspective as it scrolls into view, and loops only while it is on screen. |
+| **Work** | Six projects (see below) | Each demo panel tilts in with 3D perspective as it scrolls into view, and loops only while it is on screen. |
 | **Everything in orbit** | A 3D ring of seven more builds | CSS 3D carousel that turns with scroll, drag (pointer events) or arrow buttons. |
 | **From signals to security** | Career timeline: India → Lambton College → Geotab → Give and Go → next | Pinned horizontal scroll on desktop; cards swing in with a 3D rotation. Stacks vertically on phones. |
 | **My arsenal** | Toolkit grouped by job | Chips pop in; groups tilt toward the pointer. |
 | **Off the clock** | Children's coloring book, threat hunting research | Parallax photo. |
-| **Contact** | Email card (copy button), LinkedIn card, buttons to LinkedIn, Resume Studio, Phish Checker | Cards swing in and tilt in 3D. |
-| **Byte** | A small 3D security robot in the corner (three.js) | Follows the cursor with its head, blinks, comments on each section, jumps and spins when clicked, and recolours with the theme. |
+| **Contact** | Email card (copy button), LinkedIn card, buttons to LinkedIn, Resume Studio, Phish Checker and "Ask my AI twin" | Cards swing in and tilt in 3D. |
+| **Byte** | A small 3D security robot in the corner (three.js) | Follows the cursor with its head, blinks, comments on each section, jumps and spins when clicked, opens my AI twin (Ask David) in a side panel, and recolours with the theme. |
 | **Theme switcher** | Red and Green themes, bottom-left | Circular reveal from the click point using the View Transitions API. The choice is remembered per visitor. |
 
-### The five projects
+### The six projects
 
 | # | Project | Where | Demo panel |
 |---|---|---|---|
@@ -63,6 +63,7 @@ Everything on the page is real experience. Numbers inside the demo panels are cl
 | 03 | **ManageEngine automation** | Geotab | A terminal types out a `me delete-by-email` session: dry run first, then `--execute`. Sample serials only. |
 | 04 | **Resume Studio** ([getresumestudio.com](https://getresumestudio.com/)) | Personal | A resume sheet is tailored while ATS, keyword and bullet-strength meters fill. |
 | 05 | **EUM AI agent** | Geotab | A question gets answered from a library of 70+ SOP cards. |
+| 06 | **Ask David: my AI twin** ([ask.davidsongeorgethomas.com](https://ask.davidsongeorgethomas.com)) | Personal | A sample question and the twin's sourced answer. "Ask it here" opens the twin in a side panel. |
 
 ## How it is built
 
@@ -146,7 +147,7 @@ The site is static, so the realistic threats are injected scripts, a compromised
 | Risk | Control |
 |---|---|
 | Injected or third-party scripts (XSS, supply chain) | Strict Content-Security-Policy: `script-src 'self'`, `default-src 'none'`. All libraries and fonts are self-hosted and hash-verified. No inline scripts or inline event handlers. |
-| Clickjacking | `frame-ancestors 'none'` and `X-Frame-Options: DENY` |
+| Clickjacking | `frame-ancestors 'none'` and `X-Frame-Options: DENY`. The only frame the page may load is the AI twin (`frame-src https://ask.davidsongeorgethomas.com`) |
 | Downgrade to HTTP | HSTS (2 years, includeSubDomains). TLS 1.0 and 1.1 are refused; `http://` 308-redirects to `https://`. |
 | MIME sniffing, referrer leaks, unwanted browser features | `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, a `Permissions-Policy` denying camera, microphone, geolocation, payment, USB, serial, Bluetooth and Topics |
 | Cross-origin attacks | `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin` |

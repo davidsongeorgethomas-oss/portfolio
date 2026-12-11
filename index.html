@@ -332,6 +332,9 @@ nav{padding-left:14px}
 .twin-x:active{transform:scale(.95)}
 .twin iframe{flex:1;width:100%;border:0;background:var(--bg)}
 @media(max-width:560px){.twin{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}}
+
+button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:0 0 2px;margin-right:22px}
+.twin-search{display:flex;align-items:center;gap:10px;color:var(--mute);font:500 12px "JetBrains Mono",monospace}
 </style>
 </head>
 <body>
@@ -513,6 +516,26 @@ nav{padding-left:14px}
         <div class="sops" id="sops" aria-hidden="true"></div>
       </div>
     </article>
+
+    <article class="proj">
+      <div>
+        <span class="num">06</span>
+        <span class="where">personal project · live</span>
+        <h3>Ask David: my AI twin</h3>
+        <div class="meta"><span class="chip">RAG agent</span><span class="chip">Claude API</span><span class="chip">Vercel AI SDK</span><span class="chip">Evals</span></div>
+        <p>An AI twin that answers recruiters' questions about my work, any time of day. Before every answer it searches my own approved notes, then cites where each fact came from, and it says "I don't have that in my notes" instead of guessing.</p>
+        <p>Built to be trusted: prompt-injection defences, rate limits, and a 26-question eval suite it passes with zero invented facts.</p>
+        <button type="button" class="go" id="askTwin2">Ask it here</button><a class="go" href="https://ask.davidsongeorgethomas.com/" target="_blank" rel="noopener">ask.davidsongeorgethomas.com</a>
+      </div>
+      <div class="demo" id="demoTwin">
+        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>answering from my notes</b><span>live sample</span></div>
+        <div class="chat">
+          <div class="msg u">What did David build at Geotab?</div>
+          <div class="msg a twin-search"><span class="typing"><i></i><i></i><i></i></span>searching my notes for "Geotab automations"</div>
+          <div class="msg a">At Geotab I built several service desk automations: scheduled ticket automations for equipment requests, onboarding and offboarding automation, and the EUM AI agent, grounded on more than 70 SOPs.<span class="src">sources: Geotab automations · work experience</span></div>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -579,6 +602,6 @@ nav{padding-left:14px}
 <script src="js/SplitText.min.js"></script>
 <script src="js/lenis.min.js"></script>
 <script src="js/three.min.js"></script>
-<script src="js/main.js?v=202612092337"></script>
+<script src="js/main.js?v=202612110034"></script>
 </body>
 </html>

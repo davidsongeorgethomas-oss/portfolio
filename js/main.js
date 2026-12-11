@@ -64,7 +64,7 @@ $('#groups').innerHTML=groups.map(g=>`<div class="grp" data-a="grp"><h3>${g[0]}<
  const url=()=>TW+(document.documentElement.dataset.pal==='green'?'?pal=green':'');
  const open=e=>{opener=e&&e.currentTarget||null;const u=url();if(frame.getAttribute('src')!==u)frame.src=u;full.href=u;panel.inert=false;panel.classList.add('open');$('#twinClose').focus()};
  const close=()=>{panel.classList.remove('open');panel.inert=true;if(opener)opener.focus()};
- $('#byte').addEventListener('click',open);$('#askTwin').addEventListener('click',open);$('#twinClose').addEventListener('click',close);
+ $('#byte').addEventListener('click',open);$$('#askTwin,#askTwin2').forEach(b=>b.addEventListener('click',open));$('#twinClose').addEventListener('click',close);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))close()});
 })();
 $('#copyMail').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('davidsongeorgethomass@gmail.com');b.textContent='Copied'}catch(_){b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1800)});
@@ -337,7 +337,7 @@ gsap.from('.lk',{rotateY:-35,x:-40,opacity:0,transformPerspective:900,duration:1
  let bubT=null;
  const say=(msg,hold)=>{bub.textContent=msg;gsap.killTweensOf(bub);gsap.fromTo(bub,{opacity:0,scale:.6,y:10},{opacity:1,scale:1,y:0,duration:.45,ease:'back.out(2)'});clearTimeout(bubT);bubT=setTimeout(()=>gsap.to(bub,{opacity:0,scale:.8,duration:.3}),hold||3800)};
  window.byteSay=say;
- const lines={top:"Hi! I'm Byte, Davidson's security sidekick.",about:"He moved from India to Canada in 2023.",work:"These five really run. The panels show how.",builds:"Drag the ring. Wheee!",path:"From signals to security, one stop at a time.",toolkit:"That's a lot of tools. I only know beep.",contact:"Say hi! Pick a card below."};
+ const lines={top:"Hi! I'm Byte, Davidson's security sidekick.",about:"He moved from India to Canada in 2023.",work:"These six really run. The panels show how.",builds:"Drag the ring. Wheee!",path:"From signals to security, one stop at a time.",toolkit:"That's a lot of tools. I only know beep.",contact:"Say hi! Pick a card below."};
  Object.keys(lines).forEach(id=>{const el=document.getElementById(id);if(el)ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 45%',onEnter:()=>say(lines[id]),onEnterBack:()=>say(lines[id])})});
  const tips=["Beep! Scanning for phish...","Dry run first. Always.","All clear. No threats here.","Tip: never reuse passwords.","Is MFA on? Good human.","Psst. The agents up top are clickable."];let ti=0;
  wrap.addEventListener('click',()=>{say(tips[ti++%tips.length],2600);if(reduce)return;gsap.timeline().to(bot.position,{y:.9,duration:.35,ease:'power2.out'}).to(bot.position,{y:0,duration:.5,ease:'bounce.out'});gsap.to(bot.rotation,{y:bot.rotation.y+Math.PI*2,duration:.85,ease:'power2.inOut'})});
