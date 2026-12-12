@@ -24,8 +24,6 @@ $$('#pal button').forEach(b=>b.addEventListener('click',e=>{const k=b.dataset.p;
 const hover=matchMedia('(hover:hover)').matches;
 
 /* content */
-const tools=["CrowdStrike","Intune","ManageEngine","PowerShell","Jira JSM","BigQuery","Python","Playwright","Microsoft 365","SharePoint","DUO","Splunk","Elasticsearch","Wireshark","Nmap","Burp Suite","Metasploit","Kali Linux","Nessus","Claude API"];
-$('#marq').innerHTML=[0,1].map(()=>tools.map(t=>`<span>${t}</span>`).join('')).join('');
 
 const builds=[
  ["Peripheral ticket automation","Agentic Python service that resolves peripheral request tickets in Jira on a schedule: it verifies the requester in BigQuery, routes the ticket and notifies people through Gmail.","Geotab"],
@@ -48,14 +46,12 @@ const stops=[
 $('#track').innerHTML=stops.map(s=>`<article class="stop${s.cur?' cur':''}" data-a="stop"><div class="yr">${s.y}</div><h3>${s.t}</h3><div class="org">${s.o}</div><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 
 const groups=[
- ["// security",["CrowdStrike","DUO","Alert triage","Vulnerability remediation","Splunk","Elasticsearch","Nessus","Nmap","Wireshark","Burp Suite","Metasploit","Kali Linux"]],
- ["// endpoint + identity",["Microsoft Intune","ManageEngine MDM","Microsoft 365","SharePoint","Windows","macOS","MFA and VPN"]],
- ["// automation + code",["Python","PowerShell","Playwright","REST APIs","OAuth 2.0","Google Chat webhooks","Google Secret Manager","BigQuery"]],
- ["// ai + product",["Claude API","Claude Code","AI agents","VirusTotal API","HTML, CSS, JavaScript","Remotion"]],
- ["// service management",["Jira Service Management","ITAM and JAM","Onboarding and offboarding","Incident documentation","Audit readiness"]],
- ["// ways of working",["Calm under pressure","Clear user communication","Writing SOPs and guides","Escalation to SOC"]]
+ ["AI engineering","Ask David, Phish Checker, Resume Studio",["Claude API (Anthropic SDK)","Vercel AI SDK","Claude Code","RAG","BM25 search","LLM evals","Prompt injection defense"]],
+ ["Security","Geotab internship and Lambton College labs",["CrowdStrike Falcon","Duo","Splunk","Nessus","Nmap","Wireshark","MITRE ATT&CK"]],
+ ["IT and endpoints","Geotab and Give and Go",["ManageEngine Endpoint Central and MDM","Jira Service Management","Microsoft 365","Windows","macOS","Linux"]],
+ ["Code and cloud","Projects and Geotab automations",["Python","PowerShell","SQL and BigQuery","Next.js","REST APIs and OAuth 2.0","Vercel","Git and GitHub"]]
 ];
-$('#groups').innerHTML=groups.map(g=>`<div class="grp" data-a="grp"><h3>${g[0]}</h3><div>${g[1].map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+$('#groups').innerHTML=groups.map(g=>`<div class="grp" data-a="grp"><h3>${g[0]}</h3><small>${g[1]}</small><ul>${g[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 /* copy email */
 /* Ask David: Byte and the contact button open the AI twin in a side panel.
@@ -68,6 +64,10 @@ $('#groups').innerHTML=groups.map(g=>`<div class="grp" data-a="grp"><h3>${g[0]}<
  addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))close()});
 })();
 $('#copyMail').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('davidsongeorgethomass@gmail.com');b.textContent='Copied'}catch(_){b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1800)});
+/* phones: the theme switcher waits until the hero (and its buttons) has scrolled away */
+const pastHero=()=>document.documentElement.classList.toggle('past-hero',scrollY>innerHeight*.6);
+addEventListener('scroll',pastHero,{passive:true});pastHero();
+
 /* demo static states */
 const chatEl=$('#chat');
 const chatQ="New hire starts Monday and can't set up MFA on their phone. What do I do?";
@@ -136,7 +136,7 @@ function start(){
   .from('.ring',{scale:.4,opacity:0,duration:1.6},'<.2');
  const nm=new SplitText('#name',{type:'words,chars',charsClass:'ch',mask:'words'});
  tl.from(nm.chars,{yPercent:110,duration:1.1,stagger:.02},'<.1')
-  .from('.hello,.sub,.intro p,.cta',{y:30,opacity:0,duration:1,stagger:.08},'<.3')
+  .from('.sub,.intro p,.cta',{y:30,opacity:0,duration:1,stagger:.08},'<.3')
   .from('.stats>div',{x:40,opacity:0,duration:1,stagger:.1},'<.1')
   .from('#pill',{y:60,opacity:0,duration:1},'<.2')
   .from('#nav',{y:-40,opacity:0,duration:1},'<')
@@ -162,7 +162,7 @@ ScrollTrigger.create({trigger:'.hero',start:'top bottom',end:'bottom top',onTogg
 /* AI agents that patrol the page */
 /* AI agents: each one stands for a real automation, patrols the hero, and takes you to its project when clicked */
 const agLayer=$('#agents');const claimed=new Set();
-const defs=[["phish-scan","#35d07f","checks emails","#demoPhish","Phish Checker"],["onboard-bot","#58a6ff","onboards hires","#demoPipe","Onboarding automation"],["me-cli","#ff7ab6","offboards devices","#demoMe","ManageEngine automation"],["resume-ai","#ffb02e","tailors resumes","#demoAts","Resume Studio"],["sop-agent","#c58bff","answers from SOPs","#demoChat","EUM AI agent"]];
+const defs=[["phish-scan","#ece4df","checks emails","#demoPhish","Phish Checker"],["onboard-bot","#ece4df","onboards hires","#demoPipe","Onboarding automation"],["me-cli","#ece4df","offboards devices","#demoMe","ManageEngine automation"],["resume-ai","#ece4df","tailors resumes","#demoAts","Resume Studio"],["sop-agent","#ece4df","answers from SOPs","#demoChat","EUM AI agent"]];
 let agentsOn=true,inHero=true;
 const agents=defs.map(([name,col,verb,target,proj],k)=>{
  const el=document.createElement('button');el.type='button';el.className='ag';el.setAttribute('aria-label',`Go to ${proj}`);el.innerHTML=`<svg viewBox="0 0 18 18"><path d="M2 1l13 7-6 1.5L6 16z" fill="${col}" stroke="#0b0808" stroke-width="1.2"/></svg><span style="background:${col}">${name}</span>`;
@@ -174,7 +174,7 @@ const agents=defs.map(([name,col,verb,target,proj],k)=>{
   inHero=scrollY<$('.hero').offsetHeight*.65;
   if(!agentsOn||!inHero){gsap.to(agLayer,{autoAlpha:0,duration:.3});return}
   gsap.to(agLayer,{autoAlpha:1,duration:.3});
-  const vis=$$('.hero [data-a],.hero .btn,.hero .stats>div,.hero .hello,.hero .sub').filter(n=>{const r=n.getBoundingClientRect();return r.width>20&&r.top>70&&r.bottom<innerHeight-60&&r.left>0&&r.right<innerWidth});
+  const vis=$$('.hero [data-a],.hero .btn,.hero .stats>div,.hero .sub').filter(n=>{const r=n.getBoundingClientRect();return r.width>20&&r.top>70&&r.bottom<innerHeight-60&&r.left>0&&r.right<innerWidth});
   if(a.n)claimed.delete(a.n);const free=vis.filter(v=>!claimed.has(v)&&![...claimed].some(c=>c.contains(v)||v.contains(c)));
   const n=free.length?free[Math.floor(Math.random()*free.length)]:null;a.n=n;
   gsap.to(box,{opacity:0,duration:.25});
@@ -198,10 +198,6 @@ ScrollTrigger.create({trigger:'#contact',start:'top 60%',onToggle:s=>gsap.to('#p
 /* nav */
 ScrollTrigger.create({start:60,end:'max',onToggle:s=>$('#nav').classList.toggle('solid',s.isActive)});
 
-/* marquee with scroll velocity */
-const mq=gsap.to('#marq',{xPercent:-50,duration:36,ease:'none',repeat:-1});
-ScrollTrigger.create({onUpdate:s=>{const v=s.getVelocity();gsap.to(mq,{timeScale:(v<0?-1:1)*(1+Math.min(Math.abs(v)/250,6)),duration:.25,overwrite:true,onComplete:()=>gsap.to(mq,{timeScale:v<0?-1:1,duration:1})})}});
-
 /* about words */
 const bl=new SplitText('#bigline',{type:'words',wordsClass:'w'});
 bl.words.forEach(w=>{if(/cybersecurity|protecting|disappear/i.test(w.textContent))w.classList.add('hl')});
@@ -210,7 +206,7 @@ gsap.fromTo('#snowImg',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{tri
 gsap.from('.snow',{clipPath:'inset(30% 20% 30% 20% round 22px)',duration:1.5,ease:'expo.out',scrollTrigger:{trigger:'.snow',start:'top 80%',once:true}});
 
 /* titles and numbers */
-$$('h2.disp').forEach(h=>{const s=new SplitText(h,{type:'words,chars',charsClass:'ch',mask:'words'});gsap.from(s.chars,{yPercent:110,rotate:8,duration:1,ease:'expo.out',stagger:.018,scrollTrigger:{trigger:h,start:'top 86%',once:true}})});
+$$('h2.ttl').forEach(h=>{const s=new SplitText(h,{type:'words',mask:'words'});gsap.from(s.words,{yPercent:100,duration:.9,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:h,start:'top 88%',once:true}})});
 $$('.num').forEach(n=>gsap.from(n,{xPercent:-30,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:n,start:'top 88%',once:true}}));
 
 /* phish loop */
@@ -284,15 +280,14 @@ mm.add('(min-width:901px)',()=>{const tr=$('#track');const dist=()=>Math.max(0,t
 mm.add('(max-width:900px)',()=>{$('#track').style.cssText='flex-direction:column;width:auto';gsap.set('#railFill',{width:'100%'});return()=>{$('#track').style.cssText=''}});
 
 /* arsenal, beyond, contact */
-gsap.from('.grp span',{y:20,opacity:0,duration:.5,ease:'back.out(2)',stagger:.012,scrollTrigger:{trigger:'#groups',start:'top 80%',once:true}});
+gsap.from('.grp li',{y:10,opacity:0,duration:.6,ease:'expo.out',stagger:.015,scrollTrigger:{trigger:'#groups',start:'top 82%',once:true}});
 gsap.fromTo('#suitImg',{yPercent:0},{yPercent:-6,ease:'none',scrollTrigger:{trigger:'.bfig',start:'top bottom',end:'bottom top',scrub:true}});
 gsap.from('.bfig',{clipPath:'inset(25% 15% 25% 15% round 22px)',duration:1.5,ease:'expo.out',scrollTrigger:{trigger:'.bfig',start:'top 80%',once:true}});
 gsap.from('.side>div',{x:40,opacity:0,duration:.9,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.side',start:'top 85%',once:true}});
-gsap.fromTo('.contact',{backgroundPosition:'50% 0%'},{backgroundPosition:'50% 100%',ease:'none',scrollTrigger:{trigger:'.contact',start:'top bottom',end:'bottom bottom',scrub:true}});
 
 /* more 3D: timeline cards swing in, certificates flip up, contact cards tilt */
-gsap.from('.certs li',{rotateX:-90,transformPerspective:800,transformOrigin:'50% 0%',opacity:0,duration:1,ease:'back.out(1.4)',stagger:.08,scrollTrigger:{trigger:'.certs',start:'top 88%',once:true}});
-$$('.lk,.grp').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();gsap.to(c,{rotateY:(e.clientX-r.left-r.width/2)/r.width*10,rotateX:-(e.clientY-r.top-r.height/2)/r.height*10,transformPerspective:700,duration:.4})});c.addEventListener('pointerleave',()=>gsap.to(c,{rotateX:0,rotateY:0,duration:.7,ease:'elastic.out(1,.5)'}))});
+gsap.from('.certs li',{y:12,opacity:0,duration:.8,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:'.certs',start:'top 90%',once:true}});
+$$('.lk').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();gsap.to(c,{rotateY:(e.clientX-r.left-r.width/2)/r.width*5,rotateX:-(e.clientY-r.top-r.height/2)/r.height*5,transformPerspective:700,duration:.4})});c.addEventListener('pointerleave',()=>gsap.to(c,{rotateX:0,rotateY:0,duration:.7,ease:'elastic.out(1,.5)'}))});
 gsap.from('.lk',{rotateY:-35,x:-40,opacity:0,transformPerspective:900,duration:1.2,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.links',start:'top 88%',once:true}});
 
 /* Byte: a little 3D security robot */

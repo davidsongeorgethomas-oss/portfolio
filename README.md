@@ -41,16 +41,15 @@ Everything on the page is real experience. Numbers inside the demo panels are cl
 | Section | What is in it | Notable behaviour |
 |---|---|---|
 | **Loader** | A short boot counter ("booting agents" → "agents online") | Counts real image-load progress, then wipes away. Capped at 3.5 s. |
-| **Hero** | Name, role, intro, call-to-action buttons, stats (70+ SOPs, 0–100 risk score, 2026) | Floating ember particles on a canvas, a glowing ring behind the photo, pointer-driven 3D tilt on the portrait, scroll parallax. |
+| **Hero** | Name, role, intro, call-to-action buttons, and three plain facts (now, before, building) | Floating ember particles on a canvas, a glowing ring behind the photo, pointer-driven 3D tilt on the portrait, scroll parallax. |
 | **AI agents** | Five labelled cursors (`phish-scan`, `onboard-bot`, `me-cli`, `resume-ai`, `sop-agent`) that patrol the hero | Each agent stands for a real project. Clicking one scrolls to that project and flashes it. They only live in the hero, and a pill at the bottom turns them off. |
-| **Tool marquee** | Tools used day to day | Speeds up and reverses with scroll velocity. |
 | **About** | Background, current role, certifications | The headline lights up word by word as you read. The photo opens out from the centre with a clip-path reveal. |
 | **Work** | Six projects (see below) | Each demo panel tilts in with 3D perspective as it scrolls into view, and loops only while it is on screen. |
-| **Everything in orbit** | A 3D ring of seven more builds | CSS 3D carousel that turns with scroll, drag (pointer events) or arrow buttons. |
-| **From signals to security** | Career timeline: India → Lambton College → Geotab → Give and Go → next | Pinned horizontal scroll on desktop; cards swing in with a 3D rotation. Stacks vertically on phones. |
-| **My arsenal** | Toolkit grouped by job | Chips pop in; groups tilt toward the pointer. |
-| **Off the clock** | Children's coloring book, threat hunting research | Parallax photo. |
-| **Contact** | Email card (copy button), LinkedIn card, buttons to LinkedIn, Resume Studio, Phish Checker and "Ask my AI twin" | Cards swing in and tilt in 3D. |
+| **Smaller builds** | A 3D ring of seven more builds | CSS 3D carousel that turns with scroll, drag (pointer events) or arrow buttons. |
+| **How I got here** | Career timeline: India → Lambton College → Geotab → Give and Go → next | Pinned horizontal scroll on desktop; cards swing in with a 3D rotation. Stacks vertically on phones. |
+| **Tools** | Four focused groups (AI engineering, Security, IT and endpoints, Code and cloud), each saying where the tools were used | Items rise in gently. |
+| **Outside work** | Children's coloring book, threat hunting research | Parallax photo. |
+| **Contact** | Email card (copy button), LinkedIn card, a "Connect on LinkedIn" button, an "Ask my AI twin" button, and plain links to Phish Checker and Resume Studio | Cards swing in and tilt in 3D. |
 | **Byte** | A small 3D security robot in the corner (three.js) | Follows the cursor with its head, blinks, comments on each section, jumps and spins when clicked, opens my AI twin (Ask David) in a side panel, and recolours with the theme. |
 | **Theme switcher** | Red and Green themes, bottom-left | Circular reveal from the click point using the View Transitions API. The choice is remembered per visitor. |
 
@@ -58,12 +57,12 @@ Everything on the page is real experience. Numbers inside the demo panels are cl
 
 | # | Project | Where | Demo panel |
 |---|---|---|---|
-| 01 | **Phish Checker** ([phishchecker.org](https://phishchecker.org)) | Personal | A sample phishing email is scanned, red flags light up and a risk dial counts to 92. |
-| 02 | **Onboarding and offboarding automation** | Geotab | A ticket travels a five-station pipeline. Tabs switch between the onboarding flow (Jira → SHI API order → Google Chat reminder → admin portal → ready) and the offboarding flow (Jira → MDM + ITAM discovery → wipe → Endpoint Central → ITAM). |
-| 03 | **ManageEngine automation** | Geotab | A terminal types out a `me delete-by-email` session: dry run first, then `--execute`. Sample serials only. |
-| 04 | **Resume Studio** ([getresumestudio.com](https://getresumestudio.com/)) | Personal | A resume sheet is tailored while ATS, keyword and bullet-strength meters fill. |
-| 05 | **EUM AI agent** | Geotab | A question gets answered from a library of 70+ SOP cards. |
-| 06 | **Ask David: my AI twin** ([ask.davidsongeorgethomas.com](https://ask.davidsongeorgethomas.com)) | Personal | A sample question and the twin's sourced answer. "Ask it here" opens the twin in a side panel. |
+| 01 | **Ask David: my AI twin** ([ask.davidsongeorgethomas.com](https://ask.davidsongeorgethomas.com)) | Personal | A sample question and the twin's sourced answer. "Ask it here" opens the twin in a side panel. |
+| 02 | **Phish Checker** ([phishchecker.org](https://phishchecker.org)) | Personal | A sample phishing email is scanned, red flags light up and a risk dial counts to 92. |
+| 03 | **EUM AI agent** | Geotab | A question gets answered from a library of 70+ SOP cards. |
+| 04 | **ManageEngine automation** | Geotab | A terminal types out a `me delete-by-email` session: dry run first, then `--execute`. Sample serials only. |
+| 05 | **Onboarding and offboarding automation** | Geotab | A ticket travels a five-station pipeline. Tabs switch between the onboarding flow (Jira → SHI API order → Google Chat reminder → admin portal → ready) and the offboarding flow (Jira → MDM + ITAM discovery → wipe → Endpoint Central → ITAM). |
+| 06 | **Resume Studio** ([getresumestudio.com](https://getresumestudio.com/)) | Personal | A resume sheet is tailored while ATS, keyword and bullet-strength meters fill. |
 
 ## How it is built
 
@@ -94,7 +93,7 @@ All third-party code is vendored into `js/` and verified byte-for-byte against t
 │   └── *.woff2              # Archivo + JetBrains Mono, Latin subsets
 ├── img/
 │   ├── hero-natural.webp    # Hero portrait, natural colour, alpha spotlight fade baked in
-│   ├── suit-crop.jpg        # "Off the clock" photo
+│   ├── suit-crop.jpg        # "Outside work" photo
 │   └── snow.jpg             # About photo
 ├── .well-known/
 │   └── security.txt         # RFC 9116 vulnerability-reporting contact
@@ -112,6 +111,17 @@ All third-party code is vendored into `js/` and verified byte-for-byte against t
 3. **Static demo states:** every demo is rendered in its finished state first, so the page reads fully even with no animation.
 4. **Reduced-motion branch:** if the visitor prefers reduced motion (or GSAP failed to load), the page stops here, fully readable.
 5. **Animation branch:** Lenis, loader, hero intro, embers, agents, marquee, SplitText reveals, the five demo loops, the 3D ring, the pinned timeline, Byte, the cursor and magnetic buttons.
+
+## Design notes (December 2026 refresh)
+
+The refresh removed what read as an AI-generated template and kept what is personal:
+
+* **One accent, used for meaning.** Red marks the current role, links, the primary button and the live states inside demos. No glows, halos or neon outlines.
+* **Display type only for the name.** Section headings are plain sentence case ("Selected work", "How I got here", "Tools"), so the work carries the page, not a repeated two-line slogan.
+* **No code costume.** No `//` labels, mono eyebrows or fake window dots. Monospace stays where it is real: the terminal, logs and sample data.
+* **Facts over metrics.** The hero shows now / before / building instead of a big-number stats block.
+* **Calm motion.** Short ease-out reveals, press feedback on buttons, no overshoot flips or pointer tilt on content. Reduced motion skips all of it.
+* **Honest tools list.** Four groups of five to seven tools, each saying where they were used, all matching the master resume.
 
 ## Theme system
 

@@ -7,7 +7,10 @@
 <meta name="description" content="Davidson George Thomas: service delivery analyst building in cybersecurity, IT automation and AI. Mississauga, Ontario.">
 <link href="fonts/fonts.css?v=202612072158" rel="stylesheet">
 <style>
-/* VOICE  cinematic personal site, confident, in the dark red style of the user's three reference videos
+/* REFRESH (2026-12): restraint pass. One accent, used for meaning (current role, links, the live states in
+   demos), not decoration. No glows, no outline numerals, no code-style labels. Display type only for the name;
+   sections use plain sentence-case headings so the work, not the styling, carries the page.
+   VOICE  cinematic personal site, confident, in the dark red style of the user's three reference videos
    IDEA   a security operations floor at night: AI agents patrol the page, embers drift, the work is lit like evidence
    PICTURE red-graded portrait in a glowing frame, agent cursors working over the page
    COLOUR four switchable palettes (refined red default, original red, navy + cyan, black + green); accent used sparingly
@@ -29,15 +32,18 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .disp{font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
 h2.disp{font-size:clamp(44px,6vw,92px)}
 h2 .r,.disp .r{color:var(--red)}
+.ttl{font-size:clamp(34px,4.2vw,58px);font-weight:800;letter-spacing:-.028em;line-height:1.02}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h3{font-size:clamp(22px,2.2vw,28px);font-weight:800;font-stretch:100%;line-height:1.1;letter-spacing:-.01em}
 p{margin:0 0 1em;max-width:62ch}
 .band{padding-block:clamp(56px,7vw,110px);padding-inline:max(5vw,16px);position:relative}
 .wrap{max-width:1280px;margin-inline:auto}
 .lede{font-size:clamp(17px,1.4vw,19px);color:var(--mute)}
 .kick{font:500 13px/1 "JetBrains Mono",monospace;color:var(--red);display:block;margin-bottom:18px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:700;background:rgba(255,255,255,.02);transition:background .25s,color .25s,border-color .25s;cursor:pointer;font-size:15px;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(244,239,236,.2);text-decoration:none;font-weight:700;background:transparent;transition:background .2s,color .2s,border-color .2s,transform .16s cubic-bezier(.23,1,.32,1);cursor:pointer;font-size:15px;color:var(--ink)}
+.btn:active{transform:scale(.97)}
 .btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.hot{background:var(--red);border-color:var(--red);color:var(--on);box-shadow:0 0 34px -6px rgba(var(--ar),.7)}
+.btn.hot{background:var(--red);border-color:var(--red);color:var(--on)}
 .btn.hot:hover{background:var(--ink);border-color:var(--ink)}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
@@ -46,39 +52,42 @@ p{margin:0 0 1em;max-width:62ch}
 .boot div{width:min(380px,84vw)}
 .boot b{display:block;font:900 clamp(64px,14vw,120px)/1 Archivo;font-stretch:62%;color:var(--ink);margin-top:8px}
 .boot i{display:block;height:2px;background:var(--line);margin-top:14px}
-.boot i span{display:block;height:100%;width:0;background:var(--red);box-shadow:0 0 14px var(--red)}
+.boot i span{display:block;height:100%;width:0;background:var(--red)}
 
 /* nav */
 nav{position:fixed;inset:14px max(3vw,12px) auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;border:1px solid transparent;transition:background .35s,border-color .35s}
 nav.solid{background:rgba(var(--bgr),.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 .mono{font-stretch:62%;font-weight:900;font-size:24px;text-decoration:none;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
-.mono i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.mono i{width:9px;height:9px;border-radius:50%;background:var(--red)}
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{text-decoration:none;font-size:14px;color:var(--mute);padding:10px 14px;border-radius:999px;display:inline-block;transition:color .2s,background .2s}
 nav ul a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 
 /* hero */
 .hero{position:relative;min-height:max(100svh,700px);overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.42fr);align-items:end;gap:clamp(16px,3vw,40px);padding:110px max(5vw,16px) 96px}
-#embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.glow{position:absolute;z-index:-3;left:58%;top:52%;width:min(80vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(var(--ar),.42) 0%,rgba(var(--ar2),.22) 32%,transparent 64%);pointer-events:none}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.4}
+.glow{position:absolute;z-index:-3;left:58%;top:56%;width:min(70vw,980px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(var(--ar),.14) 0%,rgba(var(--ar2),.08) 36%,transparent 66%);pointer-events:none}
 .intro{align-self:end;padding-bottom:8px;position:relative;z-index:2}
 .hello{font-weight:800;font-size:clamp(20px,2vw,26px);margin-bottom:6px}
 .name{font-size:clamp(54px,5.8vw,100px)}
 .name .dot{color:var(--red)}
-.sub{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.2vw,30px);line-height:1;color:var(--red);margin:18px 0 16px}
+.sub{font-weight:600;font-size:clamp(19px,1.7vw,23px);line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:22px 0 12px}
 .intro p{color:var(--soft);max-width:40ch}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .port{position:relative;align-self:stretch;display:grid;place-items:end center;perspective:1200px}
 .frame{position:relative;height:min(1000px,calc(100svh - 70px));min-height:480px;margin-bottom:-96px;margin-left:-22%;width:auto;max-width:100%;aspect-ratio:1000/1720;transform-style:preserve-3d}
 .frame img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;position:relative}
-.ring{position:absolute;left:74%;top:22%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(var(--ar),.55);box-shadow:0 0 40px rgba(var(--ar),.45),inset 0 0 40px rgba(var(--ar),.25);z-index:-1}
-.ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(244,239,236,.18)}
-.stats{align-self:end;display:flex;flex-direction:column;gap:22px;text-align:right;padding-bottom:10px;z-index:2}
+.ring{position:absolute;left:74%;top:22%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(var(--ar),.32);z-index:-1}
+.ring::after{content:none}
+.stats{align-self:end;display:flex;flex-direction:column;gap:20px;text-align:right;padding-bottom:10px;z-index:2;margin:0}
+.stats dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.stats dd{margin:0;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink);max-width:21ch;margin-left:auto}
+.stats div:first-child dd{color:var(--red)}
 .stats b{display:block;font-stretch:62%;font-weight:900;font-size:clamp(44px,4.6vw,72px);line-height:.85;color:var(--red)}
 .stats span{font-size:13px;color:var(--mute);display:block;margin-top:6px}
-.pill{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(var(--bgr),.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font:500 13px "JetBrains Mono",monospace;white-space:nowrap}
-.pill .live{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 10px #35d07f;animation:pulse 1.6s infinite}
-.pill button{font:inherit;color:var(--on);background:var(--red);border:0;border-radius:999px;padding:0 14px;min-height:34px;cursor:pointer}
+.pill{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font:500 13px Archivo,sans-serif;color:var(--mute);white-space:nowrap}
+.pill .live{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+.pill button{font:inherit;font-weight:600;color:var(--ink);background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:34px;cursor:pointer}
 .pill.off .live{background:var(--mute);box-shadow:none;animation:none}
 .pill.off button{background:var(--bg3);color:var(--ink)}
 @keyframes pulse{50%{opacity:.35}}
@@ -107,12 +116,12 @@ nav ul a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .big .w.hl{color:var(--red)}
 .snow{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line)}
 .snow img{width:100%;height:115%;object-fit:cover;object-position:35% 50%}
-.snow figcaption{position:absolute;left:16px;bottom:16px;font:500 12px "JetBrains Mono",monospace;background:rgba(var(--bgr),.75);padding:7px 10px;border-radius:6px}
+.snow figcaption{position:absolute;left:16px;bottom:16px;font-size:13px;background:rgba(var(--bgr),.8);padding:6px 10px;border-radius:6px}
 .certs{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line);grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .certs li{padding:18px 16px 4px 0;font-size:15px;font-weight:600;border-right:1px solid var(--line)}
 .certs li+li{padding-left:16px}
 .certs li:last-child{border-right:0}
-.certs small{display:block;font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin-top:6px}
+.certs small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:4px}
 .certs .now small{color:var(--red)}
 
 /* work */
@@ -120,19 +129,22 @@ nav ul a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .work-head p{margin:0;max-width:38ch}
 .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(40px,5vw,72px);border-top:1px solid var(--line)}
 .proj:nth-of-type(even) .demo{order:-1}
-.num{font-stretch:62%;font-weight:900;font-size:clamp(64px,7vw,104px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--red);display:block;margin-bottom:14px}
-.proj h3{font-size:clamp(30px,3.4vw,46px);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.95}
-.proj .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.chip{font:500 12px/1 "JetBrains Mono",monospace;padding:7px 10px;border-radius:6px;border:1px solid var(--line);white-space:nowrap;color:var(--soft)}
+.num{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--red);display:block;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line);max-width:48px}
+.proj h3{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.proj .meta{display:flex;flex-wrap:wrap;gap:2px 0;margin:12px 0 18px}
+.chip{font-size:14px;line-height:1.4;color:var(--mute);white-space:nowrap}
+.chip+.chip::before{content:"·";margin:0 8px;color:var(--mute)}
 .proj ul{margin:0;padding-left:18px;color:var(--soft)}
 .proj li{margin-bottom:6px}
 .proj p{color:var(--soft)}
-.where{font:500 12px "JetBrains Mono",monospace;color:var(--mute);display:block;margin-bottom:10px}
+.where{font-size:14px;color:var(--mute);display:block;margin-bottom:6px}
 a.go{display:inline-flex;margin-top:10px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
-.demo{position:relative;background:linear-gradient(160deg,var(--bg3),var(--bg));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.5vw,30px);min-height:340px;overflow:hidden}
-.demo::before{content:"";position:absolute;inset:-40% -40% auto auto;width:70%;aspect-ratio:1;background:radial-gradient(circle,rgba(var(--ar),.18),transparent 65%);pointer-events:none}
-.demo .cap{font:500 12px "JetBrains Mono",monospace;color:var(--mute);display:flex;justify-content:space-between;gap:10px;margin-bottom:16px;position:relative}
-.demo .cap b{color:var(--ink);font-weight:500}
+.demo{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.5vw,30px);min-height:340px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(0,0,0,.8)}
+.demo::before{content:none}
+.demo .cap{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:10px;margin-bottom:16px;position:relative}
+.demo .cap .dots{display:none}
+.demo .cap span:last-child{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg3)}
+.demo .cap b{color:var(--soft);font-weight:600}
 .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--bg3)}.dots i:first-child{background:var(--red)}
 
 .ph{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:22px;align-items:center;position:relative}
@@ -149,14 +161,14 @@ a.go{display:inline-flex;margin-top:10px;font-weight:700;text-decoration:none;bo
 .checks div{display:flex;gap:8px;align-items:center;color:var(--mute)}
 .checks div::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--line);flex:none;transition:background .3s,box-shadow .3s}
 .checks div.on{color:var(--ink)}
-.checks div.on::before{background:var(--red);box-shadow:0 0 8px var(--red)}
+.checks div.on::before{background:var(--red)}
 
 .pipe{position:relative;height:250px}
 .pipe svg{position:absolute;inset:0;width:100%;height:100%}
 .pipe .st{position:absolute;transform:translate(-50%,-50%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;text-align:center;width:clamp(92px,22%,140px);line-height:1.3;transition:border-color .3s,box-shadow .3s}
 .pipe .st b{display:block;font-size:14px}
 .pipe .st span{color:var(--mute)}
-.pipe .st.lit{border-color:var(--red);box-shadow:0 0 22px -4px rgba(var(--ar),.6)}
+.pipe .st.lit{border-color:var(--red)}
 .log{font:12px/1.7 "JetBrains Mono",monospace;color:var(--mute);margin-top:12px;height:62px;overflow:hidden}
 .log div b{color:var(--red);font-weight:500}
 .ftabs{display:flex;gap:6px;margin-bottom:6px;position:relative;flex-wrap:wrap}
@@ -184,7 +196,7 @@ a.go{display:inline-flex;margin-top:10px;font-weight:700;text-decoration:none;bo
 .meter div span:last-child{font-variant-numeric:tabular-nums;color:var(--mute)}
 .bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--soft);border-radius:5px}
-.meter.main .bar i{background:var(--red);box-shadow:0 0 10px var(--red)}
+.meter.main .bar i{background:var(--red)}
 .tpl{display:flex;gap:8px;margin-top:6px}
 .tpl span{flex:1;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);transition:border-color .3s}
 .tpl span.sel{border-color:var(--red)}
@@ -196,25 +208,25 @@ a.go{display:inline-flex;margin-top:10px;font-weight:700;text-decoration:none;bo
 .msg.a .src{display:block;margin-top:8px;font:500 12px "JetBrains Mono",monospace;color:var(--red)}
 .sops{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap;position:relative}
 .sops i{width:20px;height:26px;border-radius:3px;background:var(--bg);border:1px solid var(--line)}
-.sops i.hit{background:var(--red);border-color:var(--red);box-shadow:0 0 10px var(--red)}
+.sops i.hit{background:var(--red);border-color:var(--red)}
 .typing{display:inline-flex;gap:4px}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:pulse 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 
 /* 3d ring */
-.orbit{overflow:hidden;background:radial-gradient(ellipse at 50% 60%,rgba(var(--ar2),.35),transparent 60%),var(--bg)}
+.orbit{overflow:hidden;background:var(--bg2);border-block:1px solid var(--line)}
 .orbit-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .stage{position:relative;height:clamp(440px,52vw,560px);perspective:1400px;margin-top:20px}
 .carousel{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-.cc{position:absolute;width:280px;height:340px;left:-140px;top:-170px;border-radius:18px;padding:22px;background:linear-gradient(170deg,var(--bg3),var(--bg));border:1px solid rgba(var(--ar),.28);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
-.cc .ix{font-stretch:62%;font-weight:900;font-size:56px;line-height:.8;color:var(--red)}
+.cc{position:absolute;width:280px;height:340px;left:-140px;top:-170px;border-radius:18px;padding:22px;background:var(--bg);border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.cc .ix{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mute)}
 .cc h3{font-size:21px}
 .cc p{font-size:14px;color:var(--soft);margin:0}
-.cc small{margin-top:auto;font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.cc small{margin-top:auto;font-size:13px;color:var(--mute)}
 .ctrl{display:flex;gap:10px;justify-content:center;margin-top:8px}
 .ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer}
-.ctrl button:hover{background:var(--red);color:var(--on);border-color:var(--red)}
-.floor{position:absolute;left:50%;bottom:4%;width:min(900px,90%);height:60px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(var(--ar),.35),transparent 70%);filter:blur(6px)}
+.ctrl button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.floor{display:none}
 
 /* path */
 .path{overflow:hidden}
@@ -222,50 +234,54 @@ a.go{display:inline-flex;margin-top:10px;font-weight:700;text-decoration:none;bo
 .path-head p{margin:0}
 .track{display:flex;gap:20px;width:max-content;padding-inline:max(5vw,16px)}
 .stop{width:min(400px,80vw);flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;position:relative}
-.stop .yr{font-stretch:62%;font-weight:900;font-size:clamp(64px,6vw,92px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--mute)}
-.stop.cur{border-color:rgba(var(--ar),.5);box-shadow:0 0 50px -20px rgba(var(--ar),.6)}
+.stop .yr{font-size:clamp(34px,3.2vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--mute);font-variant-numeric:tabular-nums}
+.stop.cur{border-color:rgba(var(--ar),.45)}
 .stop.cur .yr{color:var(--red);-webkit-text-stroke:0}
-.stop .org{color:var(--mute);font:500 12px "JetBrains Mono",monospace}
+.stop .org{color:var(--mute);font-size:14px}
 .stop ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
 .stop ul li{margin-bottom:6px}
 .rail{height:2px;background:var(--line);margin:36px max(5vw,16px) 0;position:relative}
-.rail i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--red);box-shadow:0 0 12px var(--red)}
+.rail i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--red)}
 
 /* arsenal */
 .kit .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(28px,5vw,80px)}
-.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.grp{border-top:1px solid var(--line);padding:20px 0 26px}
-.grp h3{font-size:15px;font-weight:500;font-family:"JetBrains Mono",monospace;color:var(--red);margin-bottom:14px}
-.grp div{display:flex;flex-wrap:wrap;gap:8px}
-.grp span{font-size:14px;padding:7px 12px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
-.grp span:hover{border-color:var(--red);box-shadow:0 0 16px -4px rgba(var(--ar),.6)}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.grp{border-top:1px solid var(--line);padding:22px 0 30px}
+.grp h3{font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:2px}
+.grp small{display:block;font-size:13px;color:var(--mute);margin-bottom:14px}
+.grp ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.grp li{font-size:15px;color:var(--soft);line-height:1.35}
+
 
 /* beyond */
 .beyond{background:var(--bg2)}
 .beyond .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .bfig{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-height:660px;margin:0;border:1px solid var(--line)}
 .bfig img{width:100%;height:108%;object-fit:cover;object-position:50% 0%}
-.side{display:grid;gap:16px;margin-top:28px}
-.side div{border-left:2px solid var(--red);padding:4px 0 4px 16px}
+.side{display:grid;gap:18px;margin-top:28px}
+.side div{border-top:1px solid var(--line);padding:14px 0 0}
 .side b{display:block;font-size:18px}
 .side span{color:var(--mute);font-size:15px}
 
 /* contact */
-.contact{overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(var(--ar),.45),transparent 60%),var(--bg)}
-.contact h2{font-size:clamp(56px,9vw,150px)}
+.contact{overflow:hidden;background:var(--bg)}
+.contact h2{font-size:clamp(48px,7.5vw,112px);letter-spacing:-.04em;line-height:.95}
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
 .lk{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:20px;border:1px solid var(--line);background:rgba(var(--bgr),.7);text-decoration:none;transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
-.lk:hover{border-color:var(--red);box-shadow:0 0 40px -12px rgba(var(--ar),.7);transform:translateY(-3px)}
+.lk:hover{border-color:rgba(var(--ar),.55);transform:translateY(-2px)}
 .lk svg{width:44px;height:44px;flex:none}
 .lk div{flex:1}
-.lk small{display:block;font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin-bottom:4px}
+.lk small{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
 .lk b{display:block;font-size:clamp(16px,1.6vw,20px);overflow-wrap:anywhere}
 .lk .arr{font-size:22px;color:var(--red)}
 .copy{font:500 12px "JetBrains Mono",monospace;color:var(--ink);background:var(--bg3);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer;flex:none}
 .copy:hover{border-color:var(--red)}
 @media(max-width:700px){.links{grid-template-columns:minmax(0,1fr)}}
 .contact .row{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end;margin-top:44px}
-footer{padding:26px max(5vw,16px) 90px;border-top:1px solid var(--line);color:var(--mute);font:500 12px "JetBrains Mono",monospace;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.contact .also{margin:10px 0 0;color:var(--mute);font-size:15px}
+.contact .also a{color:var(--soft);text-underline-offset:.2em;text-decoration-color:rgba(var(--ar),.6)}
+.contact .also a:hover{color:var(--ink)}
+footer{padding:26px max(5vw,16px) 90px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 /* colour preview switcher */
 .pal{position:fixed;left:14px;bottom:14px;z-index:85;display:flex;gap:4px;align-items:center;padding:5px;border-radius:999px;background:rgba(var(--bgr),.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);font:500 12px "JetBrains Mono",monospace;box-shadow:0 12px 30px -14px rgba(0,0,0,.8)}
@@ -276,7 +292,7 @@ footer{padding:26px max(5vw,16px) 90px;border-top:1px solid var(--line);color:va
 .pal i{width:22px;height:22px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--b) 50%,var(--a) 50%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .pal em{font-style:normal}
 @media(max-width:900px){.pal>span{display:none}}
-@media(max-width:700px){.pal em{display:none}.pal button{padding:0 8px}.pal{bottom:12px;left:10px}}
+@media(max-width:700px){.pal em{display:none}.pal button{padding:0 8px}.pal{bottom:12px;left:10px;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}html.past-hero .pal{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 /* Byte, the 3D mascot */
@@ -285,12 +301,14 @@ footer{padding:26px max(5vw,16px) 90px;border-top:1px solid var(--line);color:va
 .bub{position:absolute;right:104px;bottom:96px;width:max-content;max-width:220px;background:var(--ink);color:var(--on);font:600 14px/1.35 Archivo,sans-serif;padding:10px 13px;border-radius:14px 14px 4px 14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.7);opacity:0;transform-origin:100% 100%;pointer-events:none;text-align:left}
 @media(max-width:600px){#byte{width:92px;height:106px;right:6px}.bub{right:70px;bottom:70px;max-width:170px;font-size:13px}}
 
-.cursor{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--red);pointer-events:none;z-index:150;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;opacity:0;mix-blend-mode:screen;box-shadow:0 0 18px var(--red)}
+.cursor{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--red);pointer-events:none;z-index:150;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;opacity:0;mix-blend-mode:normal}
 .cursor.big{width:56px;height:56px;background:rgba(var(--ar),.25)}
 
 @media(max-width:1000px){
 .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:100px}
-.stats{grid-column:1/-1;flex-direction:row;justify-content:space-between;text-align:left}
+.stats{grid-column:1/-1;flex-direction:row;justify-content:space-between;text-align:left;gap:24px}
+.ring{display:none}
+.stats dd{margin-left:0}
 .certs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .certs li{border-right:0;padding-left:0!important;border-bottom:1px solid var(--line);padding-bottom:14px}
 }
@@ -306,7 +324,7 @@ footer{padding:26px max(5vw,16px) 90px;border-top:1px solid var(--line);color:va
 .frame{width:min(78vw,360px);height:auto;min-height:0}
 .intro{margin-top:-60px}
 .stats{gap:12px}
-.stats b{font-size:44px}
+.stats{flex-direction:column;gap:14px}
 nav ul li:nth-child(2),nav ul li:nth-child(3){display:none}
 nav{padding-left:14px}
 }
@@ -366,10 +384,9 @@ button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inhe
   <div class="glow" aria-hidden="true"></div>
   <canvas id="embers" aria-hidden="true"></canvas>
   <div class="intro" data-a="intro">
-    <div class="hello">Hello, I'm</div>
     <h1 class="name disp" id="name">Davidson<br>George Thomas<span class="dot">.</span></h1>
     <div class="sub">Service delivery analyst<br>and AI automation builder</div>
-    <p>I keep systems secure, support the people who use them, and build agents that take the repetitive work off the queue.</p>
+    <p>I help people with the technology they use every day, and I build automations and AI agents that take the repetitive work off the queue.</p>
     <div class="cta"><a class="btn hot mag" href="#work">View work</a><a class="btn mag" href="#contact">Let's talk</a></div>
   </div>
   <div class="port" id="port">
@@ -378,20 +395,18 @@ button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inhe
       <img src="img/hero-natural.webp" alt="Davidson in a grey suit leaning on a car">
     </div>
   </div>
-  <div class="stats" data-a="stats">
-    <div><b>70+</b><span>SOPs behind my AI agent</span></div>
-    <div><b>0–100</b><span>Phish Checker risk score</span></div>
-    <div><b>2026</b><span>Service Delivery Analyst</span></div>
-  </div>
+  <dl class="stats" data-a="stats">
+    <div><dt>Now</dt><dd>Service Delivery Analyst at Give and Go</dd></div>
+    <div><dt>Before</dt><dd>IT Support Specialist intern at Geotab</dd></div>
+    <div><dt>Building</dt><dd>Ask David, an AI twin that answers from my own notes</dd></div>
+  </dl>
   <div class="pill" id="pill"><span class="live"></span><span id="pillTxt">5 agents live · click one</span><button type="button" id="agToggle">Agents on</button></div>
 </header>
-
-<div class="marq" aria-label="Stack I work with"><div class="marq-track" id="marq"></div></div>
 
 <section class="band about" id="about">
   <div class="wrap">
     <div>
-      <span class="kick">About me</span>
+      <h2 class="sr-only">About me</h2>
       <p class="big" id="bigline">I started in electronics engineering in India, moved to Canada in 2023 to study cybersecurity, and found what I love most: protecting systems, then writing the code that makes the repetitive work disappear.</p>
       <p class="lede">Today I'm a Service Delivery Analyst at Give and Go, looking after end user support, onboarding, SOPs and process automation. Before this, I was an IT Support Specialist intern at Geotab, where I triaged security incidents, built an AI agent for the End User Management team and built four to five automations that cut down repetitive work. Outside of work, I take on personal projects in website design and optimization.</p>
     </div>
@@ -409,14 +424,34 @@ button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inhe
 <section class="band work" id="work">
   <div class="wrap">
     <div class="work-head">
-      <h2 class="disp">Work that<br><span class="r">ships.</span></h2>
-      <p class="lede">Each one started as a problem I kept running into. The panels show how each one works.</p>
+      <h2 class="ttl">Selected work</h2>
+      <p class="lede">Six things I built because I kept running into the same problem. Each panel shows how one of them works.</p>
     </div>
 
     <article class="proj">
       <div>
         <span class="num">01</span>
-        <span class="where">personal project · live</span>
+        <span class="where">Personal project, live</span>
+        <h3>Ask David: my AI twin</h3>
+        <div class="meta"><span class="chip">RAG agent</span><span class="chip">Claude API</span><span class="chip">Vercel AI SDK</span><span class="chip">Evals</span></div>
+        <p>An AI twin that answers recruiters' questions about my work, any time of day. Before every answer it searches my own approved notes, then cites where each fact came from, and it says "I don't have that in my notes" instead of guessing.</p>
+        <p>Built to be trusted: prompt-injection defences, rate limits, and a 26-question eval suite it passes with zero invented facts.</p>
+        <button type="button" class="go" id="askTwin2">Ask it here</button><a class="go" href="https://ask.davidsongeorgethomas.com/" target="_blank" rel="noopener">ask.davidsongeorgethomas.com</a>
+      </div>
+      <div class="demo" id="demoTwin">
+        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>answering from my notes</b><span>live sample</span></div>
+        <div class="chat">
+          <div class="msg u">What did David build at Geotab?</div>
+          <div class="msg a twin-search"><span class="typing"><i></i><i></i><i></i></span>searching my notes for "Geotab automations"</div>
+          <div class="msg a">At Geotab I built several service desk automations: scheduled ticket automations for equipment requests, onboarding and offboarding automation, and the EUM AI agent, grounded on more than 70 SOPs.<span class="src">sources: Geotab automations · work experience</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="num">02</span>
+        <span class="where">Personal project, live</span>
         <h3>Phish Checker</h3>
         <div class="meta"><span class="chip">VirusTotal</span><span class="chip">Claude API</span><span class="chip">Google</span></div>
         <p>A free web app that scores an email from 0 to 100 for phishing risk. It runs its own checks, then adds signals from VirusTotal, Claude and Google, so anyone can check a suspicious message before they click.</p>
@@ -441,12 +476,42 @@ button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inhe
 
     <article class="proj">
       <div>
-        <span class="num">02</span>
-        <span class="where">geotab · it support specialist intern</span>
+        <span class="num">03</span>
+        <span class="where">Geotab, IT Support Specialist intern</span>
+        <h3>EUM AI agent</h3>
+        <div class="meta"><span class="chip">AI agent</span><span class="chip">70+ SOPs</span><span class="chip">Service desk</span></div>
+        <p>An AI agent I built for the End User Management team, grounded in more than 70 EUM and service desk SOPs. Technicians ask in plain language and get step-by-step answers from the right procedure, instead of searching through documents.</p>
+      </div>
+      <div class="demo" id="demoChat" data-a="agent">
+        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>answering from the SOP library</b><span>illustration</span></div>
+        <div class="chat" id="chat"></div>
+        <div class="sops" id="sops" aria-hidden="true"></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="num">04</span>
+        <span class="where">Geotab, IT Support Specialist intern</span>
+        <h3>ManageEngine automation</h3>
+        <div class="meta"><span class="chip">Python</span><span class="chip">MDM API</span><span class="chip">Endpoint Central API</span><span class="chip">ITAM API</span><span class="chip">OAuth 2.0</span><span class="chip">PowerShell</span></div>
+        <p>A Python command-line toolkit I built so device work in ManageEngine takes one command instead of clicking through three consoles. It also runs the offboarding side of my onboarding and offboarding automation (project 05).</p>
+        <ul><li>One command finds every device a leaver has in MDM and ITAM, then wipes it, removes it from Endpoint Central and unassigns the asset</li><li>Corporate wipe or factory reset, with the right wipe reason detected for each device</li><li>Dry run by default: nothing changes until you add --execute</li><li>Remote PowerShell on Windows machines through the Endpoint Central API, batched into one deployment (about 30 seconds instead of 2 to 3 minutes)</li><li>Compliance check that confirms required security agents such as CrowdStrike, Duo and osquery, cross-checked with BigQuery</li></ul>
+      </div>
+      <div class="demo" id="demoMe" data-a="me">
+        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>offboarding a leaver</b><span>sample data</span></div>
+        <div class="term" id="term" aria-label="Sample terminal session of the ManageEngine tool"></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="num">05</span>
+        <span class="where">Geotab, IT Support Specialist intern</span>
         <h3>Onboarding and offboarding automation</h3>
         <div class="meta"><span class="chip">Jira JSM</span><span class="chip">SHI API</span><span class="chip">Google Chat webhooks</span><span class="chip">ManageEngine</span></div>
         <p>Built on the same idea as my peripheral ticket automation: a ticket comes in, and the routine work happens on its own.</p>
-        <ul><li>Onboarding: the new hire's ticket triggers an order through the SHI vendor API for their laptop, headset and other equipment</li><li>A Google Chat webhook reminds the team to create the new hire's credentials in the admin portal, so it never slips</li><li>Offboarding runs end to end through my ManageEngine automation below: every device found, wiped and unassigned</li></ul>
+        <ul><li>Onboarding: the new hire's ticket triggers an order through the SHI vendor API for their laptop, headset and other equipment</li><li>A Google Chat webhook reminds the team to create the new hire's credentials in the admin portal, so it never slips</li><li>Offboarding runs end to end through my ManageEngine toolkit (project 04): every device found, wiped and unassigned</li></ul>
       </div>
       <div class="demo" id="demoPipe" data-a="pipeline">
         <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>one ticket through the pipeline</b><span>automated</span></div>
@@ -465,23 +530,8 @@ button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inhe
 
     <article class="proj">
       <div>
-        <span class="num">03</span>
-        <span class="where">geotab · it support specialist intern</span>
-        <h3>ManageEngine automation</h3>
-        <div class="meta"><span class="chip">Python</span><span class="chip">MDM API</span><span class="chip">Endpoint Central API</span><span class="chip">ITAM API</span><span class="chip">OAuth 2.0</span><span class="chip">PowerShell</span></div>
-        <p>A Python command-line toolkit I built so device work in ManageEngine takes one command instead of clicking through three consoles. It powers the offboarding side of the automation above.</p>
-        <ul><li>One command finds every device a leaver has in MDM and ITAM, then wipes it, removes it from Endpoint Central and unassigns the asset</li><li>Corporate wipe or factory reset, with the right wipe reason detected for each device</li><li>Dry run by default: nothing changes until you add --execute</li><li>Remote PowerShell on Windows machines through the Endpoint Central API, batched into one deployment (about 30 seconds instead of 2 to 3 minutes)</li><li>Compliance check that confirms required security agents such as CrowdStrike, Duo and osquery, cross-checked with BigQuery</li></ul>
-      </div>
-      <div class="demo" id="demoMe" data-a="me">
-        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>offboarding a leaver</b><span>sample data</span></div>
-        <div class="term" id="term" aria-label="Sample terminal session of the ManageEngine tool"></div>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div>
-        <span class="num">04</span>
-        <span class="where">personal project · built with claude code</span>
+        <span class="num">06</span>
+        <span class="where">Personal project, built with Claude Code</span>
         <h3>Resume Studio</h3>
         <div class="meta"><span class="chip">Claude API</span><span class="chip">Claude Code</span><span class="chip">ATS scoring</span></div>
         <p>An AI resume platform integrated with the Claude API. It checks a resume's ATS score and gives feedback on how strong it is. Paste a job description and it writes a tailored resume in your choice of template.</p>
@@ -501,48 +551,13 @@ button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inhe
         </div>
       </div>
     </article>
-
-    <article class="proj">
-      <div>
-        <span class="num">05</span>
-        <span class="where">geotab · it support specialist intern</span>
-        <h3>EUM AI agent</h3>
-        <div class="meta"><span class="chip">AI agent</span><span class="chip">70+ SOPs</span><span class="chip">Service desk</span></div>
-        <p>An AI agent I built for the End User Management team, grounded in more than 70 EUM and service desk SOPs. Technicians ask in plain language and get step-by-step answers from the right procedure, instead of searching through documents.</p>
-      </div>
-      <div class="demo" id="demoChat" data-a="agent">
-        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>answering from the SOP library</b><span>illustration</span></div>
-        <div class="chat" id="chat"></div>
-        <div class="sops" id="sops" aria-hidden="true"></div>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div>
-        <span class="num">06</span>
-        <span class="where">personal project · live</span>
-        <h3>Ask David: my AI twin</h3>
-        <div class="meta"><span class="chip">RAG agent</span><span class="chip">Claude API</span><span class="chip">Vercel AI SDK</span><span class="chip">Evals</span></div>
-        <p>An AI twin that answers recruiters' questions about my work, any time of day. Before every answer it searches my own approved notes, then cites where each fact came from, and it says "I don't have that in my notes" instead of guessing.</p>
-        <p>Built to be trusted: prompt-injection defences, rate limits, and a 26-question eval suite it passes with zero invented facts.</p>
-        <button type="button" class="go" id="askTwin2">Ask it here</button><a class="go" href="https://ask.davidsongeorgethomas.com/" target="_blank" rel="noopener">ask.davidsongeorgethomas.com</a>
-      </div>
-      <div class="demo" id="demoTwin">
-        <div class="cap"><span class="dots"><i></i><i></i><i></i></span><b>answering from my notes</b><span>live sample</span></div>
-        <div class="chat">
-          <div class="msg u">What did David build at Geotab?</div>
-          <div class="msg a twin-search"><span class="typing"><i></i><i></i><i></i></span>searching my notes for "Geotab automations"</div>
-          <div class="msg a">At Geotab I built several service desk automations: scheduled ticket automations for equipment requests, onboarding and offboarding automation, and the EUM AI agent, grounded on more than 70 SOPs.<span class="src">sources: Geotab automations · work experience</span></div>
-        </div>
-      </div>
-    </article>
   </div>
 </section>
 
 <section class="band orbit" id="builds">
   <div class="wrap orbit-head">
-    <h2 class="disp">Everything<br><span class="r">in orbit.</span></h2>
-    <p class="lede" style="margin:0;max-width:36ch">More builds from Geotab and Give and Go. Scroll, drag or use the arrows to turn the ring.</p>
+    <h2 class="ttl">Smaller builds</h2>
+    <p class="lede" style="margin:0;max-width:38ch">More work from Geotab, Give and Go and Lambton College. Drag, scroll or use the arrows to turn the ring.</p>
   </div>
   <div class="stage" id="stage"><div class="floor"></div><div class="carousel" id="carousel"></div></div>
   <div class="ctrl"><button type="button" id="prev" aria-label="Previous build">&larr;</button><button type="button" id="next" aria-label="Next build">&rarr;</button></div>
@@ -550,7 +565,7 @@ button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inhe
 
 <section class="band path" id="path">
   <div class="wrap path-head">
-    <h2 class="disp">From signals<br><span class="r">to security.</span></h2>
+    <h2 class="ttl">How I got here</h2>
     <p class="lede">Electronics and communication taught me how signals move. Cybersecurity taught me how to protect them. Automation is how I scale it.</p>
   </div>
   <div class="track" id="track"></div>
@@ -560,8 +575,8 @@ button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inhe
 <section class="band kit" id="toolkit">
   <div class="wrap">
     <div>
-      <h2 class="disp">My<br><span class="r">arsenal.</span></h2>
-      <p class="lede" style="margin-top:18px">The tools I use every day, grouped by the job they do.</p>
+      <h2 class="ttl">Tools</h2>
+      <p class="lede" style="margin-top:14px">Tools I&rsquo;ve worked with across my roles and projects.</p>
     </div>
     <div class="groups" id="groups"></div>
   </div>
@@ -571,7 +586,7 @@ button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inhe
   <div class="wrap">
     <figure class="bfig" data-a="suit"><img id="suitImg" src="img/suit-crop.jpg" alt="Davidson in a grey suit leaning on a car under a tree"></figure>
     <div>
-      <h2 class="disp">Off<br><span class="r">the clock.</span></h2>
+      <h2 class="ttl">Outside work</h2>
       <p class="lede" style="margin-top:18px">I like turning ideas into finished things, and not only in code.</p>
       <div class="side">
         <div><b>Children's coloring book</b><span>Written, designed and self-published on Amazon KDP.</span></div>
@@ -583,15 +598,17 @@ button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inhe
 
 <section class="band contact" id="contact">
   <div class="wrap">
-    <span class="kick">Get in touch</span>
-    <h2 class="disp">Let's work<br><span class="r">together.</span></h2>
+    <h2 class="ttl">Get in touch</h2>
     <div class="links">
       <div class="lk" data-a="email"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" style="fill:var(--red)"/><path d="M11 15h22v15H11z M11 15l11 9 11-9" fill="none" style="stroke:var(--on)" stroke-width="2.2" stroke-linejoin="round"/></svg><div><small>Email</small><b><a href="mailto:davidsongeorgethomass@gmail.com" style="text-decoration:none">davidsongeorgethomass@gmail.com</a></b></div><button type="button" class="copy" id="copyMail">Copy</button></div>
       <a class="lk" href="https://www.linkedin.com/in/davidsongeorg/" target="_blank" rel="noopener" data-a="linkedin"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" style="fill:var(--ink)"/><path d="M13 18h4v13h-4zM15 11.5a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM20 18h3.8v1.8c.6-1.1 2-2.1 4-2.1 4.1 0 4.7 2.6 4.7 6V31h-4v-6.4c0-1.6 0-3.5-2.1-3.5s-2.4 1.6-2.4 3.4V31h-4z" fill="#0a0808"/></svg><div><small>LinkedIn</small><b>in/davidsongeorg</b></div><span class="arr">&#8599;</span></a>
     </div>
     <div class="row">
-      <p class="lede" style="margin:0">I'm looking for work where security operations meets AI automation. Based in Mississauga, Ontario.</p>
-      <div class="cta"><a class="btn hot mag" href="https://www.linkedin.com/in/davidsongeorg/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn mag" href="https://getresumestudio.com/" target="_blank" rel="noopener">Try Resume Studio</a><a class="btn mag" href="https://phishchecker.org" target="_blank" rel="noopener">Try Phish Checker</a><button type="button" class="btn mag" id="askTwin">Ask my AI twin</button></div>
+      <div>
+        <p class="lede" style="margin:0">I&rsquo;m looking for work where security operations meets AI automation. Based in Mississauga, Ontario.</p>
+        <p class="also">Or try <a href="https://phishchecker.org" target="_blank" rel="noopener">Phish Checker</a> and <a href="https://getresumestudio.com/" target="_blank" rel="noopener">Resume Studio</a>.</p>
+      </div>
+      <div class="cta"><a class="btn hot mag" href="https://www.linkedin.com/in/davidsongeorg/" target="_blank" rel="noopener">Connect on LinkedIn</a><button type="button" class="btn mag" id="askTwin">Ask my AI twin</button></div>
     </div>
   </div>
 </section>
@@ -602,6 +619,6 @@ button.go{background:none;border:0;border-bottom:2px solid var(--red);color:inhe
 <script src="js/SplitText.min.js"></script>
 <script src="js/lenis.min.js"></script>
 <script src="js/three.min.js"></script>
-<script src="js/main.js?v=202612110034"></script>
+<script src="js/main.js?v=202612120013"></script>
 </body>
 </html>
