@@ -114,7 +114,7 @@ All third-party code is vendored into `js/` and verified byte-for-byte against t
 
 ## Design notes (December 2026 refresh)
 
-The refresh removed what read as an AI-generated template and kept what is personal:
+The refresh made the site quieter and more personal:
 
 * **One accent, used for meaning.** Red marks the current role, links, the primary button and the live states inside demos. No glows, halos or neon outlines.
 * **Display type only for the name.** Section headings are plain sentence case ("Selected work", "How I got here", "Tools"), so the work carries the page, not a repeated two-line slogan.
